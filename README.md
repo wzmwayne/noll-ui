@@ -1,376 +1,160 @@
-# modest-ui
+# noll-ui
 
-A minimal, themeable CSS component library. Black and white by default.
+Docs and demo: **<https://wzml.us.ci/noll-ui/>**
 
-> **The npm package is [`mdst-ui`](https://www.npmjs.com/package/mdst-ui), not `modest-ui`.**
-> The name `modest-ui` on npm is an **unrelated Vue library** — do not install it.
-> This package is named `mdst-ui` to match its class/token prefix (`.mdst-ui`, `--mdst-*`),
-> so the package name and the CSS you write line up. The project, docs, and repo are named **modest-ui**.
->
-> ```sh
-> npm install mdst-ui
-> ```
+A fork of [modest-ui](https://github.com/thisismodest/modest-ui): the same
+classless-first CSS library, reworked around eight rules — dark by default,
+one colour scheme, almost no lines, fewer components, small, reusable,
+responsive, and boring in the good way.
 
-modest-ui built on the idea that the web can now do more than we give it credit for. Heavy UI libraries solved real problems, but we forget how much browsers had quietly caught up.
-HTML and CSS natively gives us a lot (accessibility, device-native interactions, better performance). Build with the grain of the web and a lot comes for free.
+- **25 components**, 49.9 kB minified, **8.1 kB gzipped**
+- **One colour scheme**, dark, neutral, near-greyscale. No light mode, no
+  `light-dark()`, no media-query branching.
+- **Structure from value, not from lines.** Page → surface → subtle is the
+  whole hierarchy; a border is drawn only where it carries meaning.
+- **Class API on any element.** Nothing depends on a particular tag: every
+  component is a class, so React, Vue, Svelte, a template engine, or plain
+  HTML all use the same markup.
+- **Optional behaviour layer**, 1.2 kB gzipped, data attributes only.
 
-Use it when you don’t need the overhead. Reach for something else when you do.
-modest-ui styles native HTML elements automatically. Add one class to `<body>`, and buttons, inputs, tables, and details elements are styled instantly (no classes needed). When you need variants, add a modifier class. When you want a theme, override a few CSS custom properties.
+## Quick start
 
----
-
-## Who this is for
-
-- **Developers who want styled HTML** without learning a new class vocabulary
-- **Teams building internal tools, admin panels, or prototypes** who need "good enough" defaults fast
-- **Anyone who wants a CSS baseline** that doesn't fight their own styles
-- **Developers who value semantic HTML and accessibility** — modest-ui uses native elements like `<dialog>`, `<details>`, and `<progress>`
-- **Projects that don't want or need JavaScript** for UI components
-
-## Who this is NOT for
-
-- **If you need a full design system** with comprehensive layout utilities, you'll want Tailwind or similar
-- **If you need complex interactive components** with built-in JavaScript (carousels, rich data tables, etc.), consider a framework-specific library
-- **If you need pixel-perfect design specification adherence** — modest-ui's minimalism may feel too sparse
-- **If you need IE11 support** — modest-ui uses modern CSS features (nesting, `:where()`, `color-mix()`)
-
----
-
-## Quick Start
-
-Add the stylesheet and put `.mdst-ui` on the body. That's it.
+One file, no build step, no JavaScript required.
 
 ```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdst-ui@2/dist/modest-ui.min.css" />
-  </head>
-  <body class="mdst-ui">
-    <h1>Hello world</h1>
-    <p>This paragraph is styled automatically.</p>
-    <button>Click me</button>
-    <input type="text" placeholder="Type here" />
-  </body>
-</html>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/noll-ui/dist/noll-ui.min.css" />
+<body class="mdst-ui">
+  <h1>Hello</h1>
+  <p>Bare elements are styled. Add a class for a variant.</p>
+  <button>Default</button>
+  <button class="mdst-button--solid">Primary</button>
+</body>
 ```
 
-Every native element — buttons, inputs, tables, details, typography — is styled out of the box. No classes needed.
-
-## Add classes when you need variants
-
-The classless defaults cover the base appearance. When you need a variant, add a modifier class. It overrides the default automatically.
+Optional interactions:
 
 ```html
-<!-- Classless — just works -->
-<button>Save</button>
-<table>
-  ...
-</table>
-<details>...</details>
-
-<!-- With variants — opt-in -->
-<button class="mdst-button--borderless">Cancel</button>
-<button class="mdst-button--solid">Delete</button>
-<table class="mdst-table--striped">
-  ...
-</table>
-<details class="mdst-details--sm">...</details>
+<script src="https://cdn.jsdelivr.net/npm/noll-ui/dist/noll.js"></script>
 ```
 
-You can also use the full class-based API directly — `.mdst-button`, `.mdst-input`, `.mdst-table` — all the explicit classes still work exactly as before. Classes always win over the classless defaults, so there's never a specificity conflict.
+## Design tokens
 
-## How it works
+One neutral ramp does the work that borders used to do:
 
-**Classless layer** — Bare elements inside `.mdst-ui` are styled using `:where()`, which keeps specificity at zero. Every native `<button>`, `<input>`, `<table>`, etc. gets a styled baseline for free.
+| Token | Value | Used for |
+| --- | --- | --- |
+| `--mdst-color-bg` | `#0e0e0e` | Page |
+| `--mdst-color-surface` | `#181818` | Cards, dialogs, popovers, drawers |
+| `--mdst-color-subtle` | `#232323` | Fields, code, tracks, tab and table-header bands |
+| `--mdst-color-border` | `#2f2f2f` | The few lines that stay: `<hr>`, a bordered table |
+| `--mdst-color-fg` | `#e6e6e6` | Text |
+| `--mdst-color-muted` | `#8c8c8c` | Secondary text, small-control edges |
+| `--mdst-color-danger` | `#cf6b6b` | Status |
+| `--mdst-color-warning` | `#c9a34a` | Status |
+| `--mdst-color-success` | `#6fbf8f` | Status |
 
-**Class layer** — Component classes like `.mdst-button` and `.mdst-input` have normal specificity, so they always override the classless defaults when applied.
+Plus `--mdst-radius` (0), `--mdst-border-width`, spacing, type, and motion
+tokens. Every value is a plain colour, so there is no `color-mix()` or
+`light-dark()` to fall back from.
 
-**Variant classes** — Modifiers like `.mdst-button--borderless` work directly on bare elements inside `.mdst-ui`. No need to pair them with the base class.
-
-### Scoped and safe
-
-Unlike classless frameworks that style every element on the page globally, modest-ui is scoped to `.mdst-ui`. Third-party widgets, embedded content, and anything outside the scope are unaffected.
-
-### Works with swapped-in HTML
-
-It's plain CSS with nothing to initialise, so HTML swapped in by htmx, Turbo, Alpine, or your framework is styled as soon as it lands.
-
-### Your CSS always wins
-
-All of modest-ui lives in a [cascade layer](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) called `mdst-ui`. Any CSS you write outside a layer beats it, whatever the selector or load order, so a single class is enough to restyle anything:
+Changing the whole look is one override:
 
 ```css
-.my-button { border-radius: 999px; } /* wins over .mdst-button and its variants */
+:root {
+  --mdst-color-subtle: #1f1f1f; /* a quieter band */
+  --mdst-radius: 4px;
+}
 ```
 
-If you use layers yourself (Tailwind v4 does), set where modest-ui sits with one line:
+## Components
 
-```css
-@layer reset, mdst-ui, utilities;
-```
+Layout: `card`, `details`, `tabs`, `popover`, `tooltip`, `dialog`, `drawer`
 
-Every file layers itself, so this works the same for the bundle, `index.css`, or individual component files.
+Forms: `form`, `input`, `dropdown`, `checkbox`, `radio`, `range`, `file-input`, `button`
 
-One thing to know: blanket element resets in your own CSS also win. A rule like `button { color: inherit; background: transparent }` (Tailwind's preflight has one) will override modest-ui's button colours. Put resets like that in a layer before `mdst-ui`:
+Data: `table`, `tag`, `banner`, `progress`, `spinner`, `tone`
+
+Text: `typography`, `code`, `pre`
+
+Utilities: `utilities` (`.mdst-sr-only`, `.mdst-truncate`, `.mdst-muted`, `.mdst-mono`)
+
+Not included, on purpose: avatars, badges, toasts, steppers, skeletons,
+breadcrumbs, toolbars, OTP inputs, password wrappers, colour and date pickers,
+and meters. Each is either a duplicate of something above (badge → tag,
+toast → banner) or a handful of your own lines (avatar → an `<img>` with a
+border radius). Removing them is most of the size saving.
+
+## Optional behaviour
+
+`dist/noll.js` is one delegated listener with no init call, so it works with
+server-rendered markup, with any framework, and with DOM that arrives later.
+The CSS works without it — every state is a data attribute you can set
+yourself.
 
 ```html
-<!-- Declare the order before modest-ui loads: the first declaration wins -->
-<style>
-  @layer reset, mdst-ui;
-</style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdst-ui@2/dist/modest-ui.min.css" />
-<style>
-  @layer reset {
-    /* your reset */
-  }
-</style>
+<button data-open="dlg">Open</button>
+<dialog id="dlg" class="mdst-dialog">
+  <button data-close>Close</button>
+</dialog>
+
+<div class="mdst-tabs">
+  <div class="mdst-tabs__list" role="tablist">
+    <button class="mdst-tabs__tab" role="tab">One</button>
+    <button class="mdst-tabs__tab" role="tab">Two</button>
+  </div>
+  <div class="mdst-tabs__panel">…</div>
+  <div class="mdst-tabs__panel">…</div>
+</div>
+
+<div class="mdst-banner"><button data-dismiss>Dismiss</button></div>
 ```
 
-The modest-ui docs site and examples do exactly this.
+## Artifacts
 
----
+| File | What it is |
+| --- | --- |
+| `dist/noll-ui.min.css` | Everything, layered (`@layer`), for modern browsers |
+| `dist/noll-ui.legacy.min.css` | Same rules with the layers flattened, downlevelled to Safari 14 / Chrome 88 |
+| `dist/noll.js` | Optional behaviour layer |
+| `dist/tokens.json` | Every token as data, for a Tailwind config, a design tool, or an app |
+| `llms.txt` | One file an AI model can read to write correct markup |
 
-## Installation
+Cherry-picking works the same way: import `base/tokens.css` first, then any
+`components/<name>/<name>.css`.
 
-### CDN (recommended)
+## Browser support
 
-```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdst-ui@2/dist/modest-ui.min.css" />
-```
-
-`@2` gets the latest 2.x release. v2 renamed classes, so projects on v1 should stay on `@1` until they migrate (see [CHANGELOG.md](CHANGELOG.md)).
-
-### npm
-
-```bash
-npm install mdst-ui
-```
-
-Then import in CSS:
-
-```css
-@import "mdst-ui/dist/modest-ui.css";
-```
-
-### Cherry-pick components
-
-Each file puts itself in the `mdst-ui` layer, so no `layer()` syntax is needed.
-
-```css
-/* Always include tokens first */
-@import "mdst-ui/base/tokens.css";
-
-/* Then pick what you need */
-@import "mdst-ui/components/button/button.css";
-@import "mdst-ui/components/input/input.css";
-```
-
----
-
-## Documentation
-
-View the component documentation and examples at [modest-ui.com](https://modest-ui.com/)
-
----
+Modern build: Chrome 99+, Safari 15.4+, Firefox 97+ (cascade layers).
+Legacy build: Chrome 88+, Safari 14+, Firefox 78+ (layers flattened; your own
+unlayered CSS no longer outranks the library, which is the trade).
 
 ## Theming
 
-Override CSS custom properties to create your own theme:
+Override `--mdst-*` on `:root` or on any element. The whole library reads
+from those variables, so a container can carry its own palette:
 
 ```css
-:root {
-  --mdst-color-fg: #000;
-  --mdst-color-bg: #fff;
-  --mdst-color-border: #000;
-  --mdst-color-muted: #666;
-  --mdst-color-subtle: #f5f5f5;
-  --mdst-color-focus: #000;
-  --mdst-color-danger: #dc2626;
-  --mdst-color-success: #15803d;
-  --mdst-radius: 0;
-  --mdst-border-width: 0.0625em;
+.inverted {
+  --mdst-color-bg: #e6e6e6;
+  --mdst-color-fg: #0e0e0e;
+  --mdst-color-surface: #f2f2f2;
+  --mdst-color-subtle: #d4d4d4;
+  --mdst-color-border: #bdbdbd;
 }
 ```
 
-`--mdst-color-subtle` is the light fill behind skeletons, progress and meter tracks, code, and table lines. By default it's mixed from your text and background colours, so you only need to set it to change it. If you do, keep it visibly different from `--mdst-color-bg`, or those parts disappear.
+## Working on it
 
-Use the [Theme Playground](https://modest-ui.com/theme/) to experiment with different themes.
-
-### Dark mode
-
-Dark mode is opt-in, so a site never changes colour on a visitor's machine
-unless you ask it to. It uses the standard `color-scheme` property:
-
-```css
-:root { color-scheme: light dark; } /* follow the visitor's system */
-:root { color-scheme: dark; }       /* always dark */
+```sh
+npm install
+npm run build   # bundles, legacy build, tokens.json, llms.txt, and the docs site
+npm run size    # fails if the gzipped bundle grows past the budget
 ```
 
-Leave it out and pages stay light everywhere. If you set the colour tokens
-yourself, your values are used in both modes.
+`index.css` is the component list. Delete a line, delete a component; the
+build scripts, the docs site, and `llms.txt` all discover components from the
+folders, so there is no second place to update.
 
-### Spacing
+## Licence
 
-Inside `.mdst-ui`, the children of plain containers (the root, and unclassed
-`main`, `section`, `article`, `div`, `form`, and so on) are spaced by one token.
-It's in `em`, so headings get more room than paragraphs. Give a container a
-class or an inline `style` (for example to lay it out with grid) and its
-spacing is yours. Any margin you set wins.
-
-```css
-:root {
-  --mdst-flow-space: 1em; /* default; 0 turns it off */
-}
-```
-
-### Font roles
-
-Typography flows through three semantic tokens: `--mdst-font-text` (the
-reading face — prose, tables, lists inherit it from the `.mdst-ui`
-container), `--mdst-font-ui` (the interface face — buttons, inputs, badges),
-and `--mdst-font-mono` (code). Both text and ui default to the
-`--mdst-font-sans` stack.
-
-Retheme prose without touching components — serif blog, sans buttons,
-one token:
-
-```css
-:root {
-  --mdst-font-text: Charter, Georgia, serif;
-}
-```
-
----
-
-## Data Attribute Components
-
-Some components need state changes — tabs that switch, steps that advance, toasts that appear. Instead of shipping JavaScript, modest-ui styles every possible state via data attributes. You bring whatever JS you want — a framework, vanilla event listeners, or Alpine.js — and toggle `data-state`. We handle the CSS, you handle the behavior.
-
-```html
-<!-- Toggle a tab -->
-<button class="mdst-tabs__tab" data-state="active">Tab 1</button>
-<div class="mdst-tabs__panel" data-state="active">...</div>
-
-<!-- Show a toast -->
-<output class="mdst-toast mdst-success" data-state="visible">Saved.</output>
-
-<!-- Advance a stepper -->
-<div class="mdst-stepper__step" data-state="completed">...</div>
-```
-
-This keeps modest-ui dependency-free while letting you use whatever interaction model fits your project.
-
----
-
-## Development
-
-Build everything and start a local server:
-
-```bash
-npm run dev
-```
-
-Then open [http://localhost:8000](http://localhost:8000). `npm run build` alone regenerates `dist/`, `llms.txt`, and the site. `npm run size` checks the gzipped bundle against its budget.
-
-### Adding a new component
-
-1. Create a folder in `components/` with the CSS, a `config.js`, and a `preview.html`:
-
-```
-components/
-└── my-component/
-    ├── my-component.css   # wrapped in @layer mdst-ui.components { … }
-    ├── config.js          # title, className, description (required)
-    └── preview.html       # the docs page body
-```
-
-2. Add the import to `index.css`:
-
-```css
-@import "./components/my-component/my-component.css";
-```
-
-3. Build:
-
-```bash
-npm run build
-```
-
-The sidebar, docs page, and `llms.txt` entry are generated from the folder. See [CONVENTIONS.md](CONVENTIONS.md) for the rules components follow.
-
-### Releasing a new version
-
-The version in `package.json` is the single source of truth. `npm run build` carries it into the site and `llms.txt`. `dist/` and `llms.txt` are committed, and CI fails a PR if they're out of date.
-
-1. Move the `[Unreleased]` notes in `CHANGELOG.md` under the new version, then bump the version in `package.json` (without a commit or tag yet: those come once the build is in):
-
-```bash
-npm version patch --no-git-tag-version  # or minor / major
-```
-
-2. Rebuild everything:
-
-```bash
-npm run build
-```
-
-3. Commit and push:
-
-```bash
-git add -A
-git commit -m "release vX.Y.Z"
-git push origin main
-```
-
-4. Tag that commit and push the tag:
-
-```bash
-git tag vX.Y.Z
-git push origin vX.Y.Z
-```
-
-Pushing a `v*` tag does two things automatically:
-
-- **jsDelivr** resolves the tag for the `/gh/` CDN path.
-- The **Publish to npm** workflow (`.github/workflows/publish.yml`) checks the tag
-  matches `package.json` and is on `main`, builds the bundle, and runs
-  `npm publish`, releasing the new version as `mdst-ui`. It runs in the `npm`
-  environment and authenticates with npm's **trusted publishing** (OIDC), so no
-  token is stored, and provenance is generated automatically. Then it makes a
-  GitHub Release from the tag.
-
-Only the maintainer can create `v*` tags.
-
-The `/npm/` CDN path (`cdn.jsdelivr.net/npm/mdst-ui@X.Y.Z/...`) becomes
-available a few moments after the publish job finishes.
-
-## Browser Support
-
-modest-ui targets current evergreen browsers. The minimums come from CSS nesting, `:has()`, and cascade layers:
-
-| Browser | Minimum |
-| --- | --- |
-| Chrome, Edge | 120 |
-| Firefox | 121 |
-| Safari (macOS and iOS) | 17.2 |
-
-Some features degrade gracefully on browsers older than their own support:
-
-- **Dark mode** uses `light-dark()`. Without it, pages stay light.
-- **`tooltip`** and **`popover --anchored`** use CSS anchor positioning (Chrome 129, Firefox 147, Safari 26). Without it they fall back to a centred popover.
-- **`details`** content padding uses `::details-content` (Chrome 131, Firefox 143, Safari 18.4). Without it the disclosure still works, without the padding and divider.
-- **`drawer`** slides in with `@starting-style`. Without it, it appears without animating.
-- **Tone classes** (`.mdst-danger` and the rest) use `@property` so a tone doesn't pass to the elements inside (Firefox 128). In older Firefox, a button inside a danger banner turns red too.
-- **Popovers and dialogs** can be opened without JavaScript using `popovertarget` (Firefox 125) or `command`/`commandfor` (Chrome 135, Firefox 144, Safari 26.2). Where those aren't supported, open them with a line of JavaScript.
-- **Invalid fields** use `:user-invalid` alongside `aria-invalid`. Without it, only `aria-invalid` shows the error state.
-
-There is no IE11 support.
-
-## Contributing
-
-Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on getting started, adding components, and submitting pull requests.
-
-## License
-
-MIT
+MIT, as upstream. noll-ui is by Marcus Michaels.

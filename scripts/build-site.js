@@ -188,6 +188,18 @@ function render(template, slots) {
 }
 
 /**
+ * Prefix every root-absolute href/src with the site base. A GitHub Pages
+ * project site is served from a subpath, and the pages are written with
+ * "/dist/…", "/button/", and so on, which would otherwise point at the domain
+ * root. Protocol-relative URLs ("//cdn…") are left alone.
+ */
+function withBase(html) {
+  const base = siteConfig.base || "";
+  if (!base) return html;
+  return html.replace(/(\s(?:href|src|action|poster))="\/(?!\/)/g, `$1="${base}/`);
+}
+
+/**
  * Build a BreadcrumbList JSON-LD <script> block from an ordered list of
  * crumbs. Crumbs without a `url` (e.g. a component group with no page of its
  * own) are emitted as name-only list items.
@@ -271,7 +283,7 @@ async function buildComponentPage(template, component, components, pages) {
 
   const outputDir = join(SITE_DIR, component.slug);
   await mkdir(outputDir, { recursive: true });
-  await writeFile(join(outputDir, "index.html"), html);
+  await writeFile(join(outputDir, "index.html"), withBase(html));
 }
 
 async function buildStaticPage(template, page, components, pages) {
@@ -309,11 +321,11 @@ async function buildStaticPage(template, page, components, pages) {
   });
 
   if (isIntro) {
-    await writeFile(join(SITE_DIR, "index.html"), html);
+    await writeFile(join(SITE_DIR, "index.html"), withBase(html));
   } else {
     const outputDir = join(SITE_DIR, page.slug);
     await mkdir(outputDir, { recursive: true });
-    await writeFile(join(outputDir, "index.html"), html);
+    await writeFile(join(outputDir, "index.html"), withBase(html));
   }
 }
 
@@ -325,7 +337,8 @@ function generateSitemap(allEntries) {
   const urls = allEntries
     .map((entry) => {
       const priority = entry.slug === "intro" ? "1.0" : "0.8";
-      return `  <url>\n    <loc>${siteConfig.url}${entry.path}</loc>\n    <priority>${priority}</priority>\n  </url>`;
+      const path = entry.path === "/" ? "/" : entry.path;
+      return `  <url>\n    <loc>${siteConfig.url}${path}</loc>\n    <priority>${priority}</priority>\n  </url>`;
     })
     .join("\n");
 
@@ -361,7 +374,7 @@ async function copyStaticAssets() {
  * can't go stale.
  */
 async function getCssSize() {
-  const css = await readFile(join(ROOT, "dist", "modest-ui.min.css"));
+  const css = await readFile(join(ROOT, "dist", "noll-ui.min.css"));
   const kb = (bytes) => `~${Math.round(bytes / 1024)} kB`;
   return `${kb(css.length)} minified · ${kb(gzipSync(css).length)} gzipped`;
 }

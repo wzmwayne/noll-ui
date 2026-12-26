@@ -1,6 +1,6 @@
 # Conventions
 
-Guidelines for contributing to modest-ui.
+Guidelines for contributing to noll-ui.
 
 ## Philosophy
 
@@ -170,7 +170,6 @@ Every `<input>` type shares one class, `.mdst-input`, and each component styles 
 | Pre        | `pre`                                                                                      |
 | Typography | `h1`–`h6`, `p`, `a`, `strong`, `em`, `small`, `mark`, `kbd`, `abbr[title]`, `del`, `ins`, `s`, `cite`, `samp`, `var`, `sub`, `sup`, `blockquote`, `hr`, `ul`, `ol`, `menu`, `li`, `dl`, `dt`, `dd`, `figure`, `figcaption`, `hgroup`, `address`, `nav a[aria-current]` |
 | Progress   | `progress` |
-| Meter      | `meter` |
 
 ### What stays class-only
 
@@ -178,21 +177,15 @@ Components that don't map to a single native element (they use generic tags like
 
 - Card (`.mdst-card`)
 - Tag (`.mdst-tag`)
-- Toolbar (`.mdst-toolbar`)
 - Tooltip (`.mdst-tooltip`)
-- Password Input (`.mdst-password-input`)
-- OTP Input (`.mdst-otp-input`)
-- Badge (`.mdst-badge`)
 - Banner (`.mdst-banner`)
-- Breadcrumbs (`.mdst-breadcrumbs`)
-- Avatar (`.mdst-avatar`)
 - Spinner (`.mdst-spinner`)
-- Skeleton (`.mdst-skeleton`)
-- Utilities (`.mdst-sr-only`, `.mdst-truncate`, etc.)
+- Diagram-free extras such as avatars, badges, toasts, and steppers are not
+  shipped: a class on a `<div>` or a few lines of your own CSS covers them.
 
 ### What uses data attributes for state
 
-Some components need state changes — tabs that switch, steps that advance, toasts that appear. Instead of shipping JavaScript, modest-ui styles every possible state via data attributes. You bring whatever JS you want (a framework, vanilla event listeners, Alpine.js) and toggle `data-state` and friends. We handle the CSS, you handle the behavior.
+Some components need state changes — tabs that switch, a banner that is dismissed. The CSS styles every possible state via data attributes, so nothing is required: toggle `data-state` from your own code, or load the optional `js/noll.js` (`data-open`, `data-close`, `data-dismiss`, and click-to-switch tabs, delegated so it works with any framework and markup that arrives later).
 
 Data attributes are for runtime state only. Fixed choices such as colour or size are classes (`.mdst-success`, `.mdst-button--sm`), the same as every other component.
 
@@ -200,8 +193,8 @@ Data attributes are for runtime state only. Fixed choices such as colour or size
 | --------- | ----------------------------------------------- |
 | Tabs      | `data-state="active/inactive"`, `data-disabled` |
 | Banner    | `data-state="visible/hidden"`                   |
-| Toast     | `data-state="visible/hidden"`                   |
-| Stepper   | `data-state="completed/active/upcoming/error"`  |
+| Dialog    | native `open`, opened with `data-open`         |
+| Drawer    | native `open`, opened with `data-open`         |
 
 Data attribute components are still class-only (they use `.mdst-*` classes for structure). The data attributes control **runtime state**, not base styling.
 
@@ -235,7 +228,7 @@ components/
     └── preview.html        # Documentation preview (required)
 ```
 
-modest-ui is CSS only. If a docs page needs JavaScript to demonstrate behaviour (switching tabs, revealing a password), keep it in `preview.html` and label it as example code.
+noll-ui is CSS only. If a docs page needs JavaScript to demonstrate behaviour (switching tabs, revealing a password), keep it in `preview.html` and label it as example code.
 
 ## CSS Guidelines
 

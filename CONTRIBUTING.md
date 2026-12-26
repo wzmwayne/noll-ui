@@ -1,14 +1,14 @@
-# Contributing to modest-ui
+# Contributing to noll-ui
 
-modest-ui is open to contributions. Whether it's a bug fix, new component, documentation improvement, or design suggestion — all help is appreciated.
+noll-ui is open to contributions. Whether it's a bug fix, new component, documentation improvement, or design suggestion — all help is appreciated.
 
 All technical rules — naming, CSS patterns, classless defaults, preview format — live in [CONVENTIONS.md](CONVENTIONS.md). Read that before writing code.
 
 ## Getting Started
 
 ```bash
-git clone https://github.com/thisismodest/modest-ui.git
-cd modest-ui
+git clone https://github.com/wzmwayne/noll-ui.git
+cd noll-ui
 nvm use   # Node 26, from .nvmrc (CI uses the same file)
 npm install
 npm run dev

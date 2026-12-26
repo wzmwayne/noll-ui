@@ -15,7 +15,10 @@
   .mdst-fieldset {
     min-inline-size: 0;
     padding: var(--mdst-space-md);
-    border: var(--mdst-border-width) solid var(--mdst-color-border);
+    /* A fieldset groups by surface, not by a drawn frame. */
+    border: none;
+    background: var(--mdst-color-surface);
+    padding: var(--mdst-space-md);
     border-radius: var(--mdst-radius);
   }
 

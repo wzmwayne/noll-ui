@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>noll-ui · 组件总览</title>
+    <link rel="stylesheet" href="../dist/noll-ui.css" />
+    <style>
+      /* 页面布局用，配色全部来自令牌 */
+      body { margin: 0; padding: clamp(1rem, 3vw, 2.5rem); }
+      .wrap { max-width: 60rem; margin-inline: auto; display: grid; gap: 2rem; }
+      .top { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+      .top nav { display: flex; gap: 1rem; font-size: var(--mdst-text-sm); color: var(--mdst-color-muted); }
+      .top nav a { text-decoration: none; }
+      .top nav a[aria-current] { color: var(--mdst-color-fg); }
+      .top .spacer { flex: 1; }
+      .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+      .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+      .stack { display: grid; gap: .75rem; }
+      h2.section { font-size: var(--mdst-text-sm); text-transform: uppercase; letter-spacing: .08em; color: var(--mdst-color-muted); font-weight: 600; margin: 0; }
+      .stat { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.01em; }
+      .label { font-size: var(--mdst-text-sm); color: var(--mdst-color-muted); }
+    </style>
+  </head>
+  <body class="mdst-ui">
+    <div class="wrap">
+      <header class="top">
+        <strong>noll-ui</strong>
+        <nav><a href="#" aria-current="page">总览</a><a href="#">项目</a><a href="#">设置</a></nav>
+        <span class="spacer"></span>
+        <button class="mdst-button--sm">登录</button>
+      </header>
+
+      <section class="stack">
+        <h1 style="margin:0">组件总览</h1>
+        <p class="mdst-muted" style="margin:0;max-width:40rem">单一深色配色、无边框、直角。结构靠间距和表面层级，不靠线条。</p>
+        <div class="row">
+          <button class="mdst-button--solid">主要操作</button>
+          <button>次要操作</button>
+          <button class="mdst-button--borderless">幽灵按钮</button>
+          <button class="mdst-danger mdst-button--borderless">危险</button>
+          <button disabled>不可用</button>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="mdst-card"><div class="mdst-card__body stack">
+          <span class="label">本月收入</span><span class="stat">48,352</span>
+          <span class="mdst-small mdst-success">↑ 12.5%</span>
+        </div></article>
+        <article class="mdst-card"><div class="mdst-card__body stack">
+          <span class="label">订单</span><span class="stat">1,247</span>
+          <span class="mdst-small mdst-success">↑ 8.2%</span>
+        </div></article>
+        <article class="mdst-card"><div class="mdst-card__body stack">
+          <span class="label">退款率</span><span class="stat">2.4%</span>
+          <span class="mdst-small mdst-danger">↑ 0.3%</span>
+        </div></article>
+      </section>
+
+      <section class="grid">
+        <article class="mdst-card">
+          <div class="mdst-card__header">表单</div>
+          <div class="mdst-card__body stack">
+            <div class="stack" style="gap:.25rem">
+              <label for="d-name">名称</label>
+              <input id="d-name" type="text" placeholder="输入名称" />
+            </div>
+            <div class="stack" style="gap:.25rem">
+              <label for="d-plan">方案</label>
+              <select id="d-plan"><option>基础版</option><option>专业版</option></select>
+            </div>
+            <div class="stack" style="gap:.25rem">
+              <label for="d-note">备注</label>
+              <textarea id="d-note" rows="3" placeholder="可选"></textarea>
+            </div>
+            <label><input type="checkbox" checked /> 记住我</label>
+            <label><input type="checkbox" role="switch" checked /> 启用通知</label>
+            <div class="row"><button class="mdst-button--solid">保存</button><button class="mdst-button--borderless">取消</button></div>
+          </div>
+        </article>
+
+        <article class="mdst-card">
+          <div class="mdst-card__header">表格与标记</div>
+          <div class="mdst-card__body stack">
+            <table>
+              <caption class="mdst-sr-only">订单</caption>
+              <thead><tr><th>订单</th><th>状态</th><th>金额</th></tr></thead>
+              <tbody>
+                <tr><td>#7291</td><td><span class="mdst-tag mdst-success">已完成</span></td><td>284.00</td></tr>
+                <tr><td>#7290</td><td><span class="mdst-tag mdst-warning">处理中</span></td><td>1,420.00</td></tr>
+                <tr><td>#7288</td><td><span class="mdst-tag mdst-danger">已取消</span></td><td>635.00</td></tr>
+              </tbody>
+            </table>
+            <div class="row">
+              <span class="mdst-tag mdst-tag--sm mdst-success">3</span>
+              <span class="mdst-tag">默认</span>
+              <span class="mdst-tag mdst-tag--solid">实心</span>
+              <kbd>⌘K</kbd>
+              <code>npm i</code>
+            </div>
+            <progress value="0.62" max="1"></progress>
+          </div>
+        </article>
+      </section>
+
+      <section class="mdst-card">
+        <div class="mdst-card__body">
+          <div class="mdst-tabs" id="tabs">
+            <div class="mdst-tabs__list" role="tablist">
+              <button class="mdst-tabs__tab" role="tab" data-state="active">概览</button>
+              <button class="mdst-tabs__tab" role="tab" data-state="inactive">日志</button>
+              <button class="mdst-tabs__tab" role="tab" data-state="inactive" data-disabled>设置</button>
+            </div>
+            <div class="mdst-tabs__panel" role="tabpanel" data-state="active">
+              <p style="margin:0">面板内容。标签用属性切换，样式由 CSS 提供。</p>
+            </div>
+            <div class="mdst-tabs__panel" role="tabpanel" data-state="inactive">日志内容</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="row">
+        <button class="mdst-button--solid" data-open="demo-dialog">打开对话框</button>
+        <details class="mdst-details--sm"><summary>展开更多</summary><p style="margin:0">详情内容</p></details>
+        <span class="mdst-spinner" aria-label="加载中"></span>
+      </section>
+    </div>
+
+    <dialog id="demo-dialog" class="mdst-dialog">
+      <div class="mdst-dialog__header">
+        <h2 class="mdst-dialog__title" style="text-transform:none;letter-spacing:0">确认操作</h2>
+        <button class="mdst-dialog__close" data-close>✕</button>
+      </div>
+      <div class="mdst-dialog__body stack">
+        <p style="margin:0">这个对话框没有边框，只用表面层级与背景遮罩分开。</p>
+        <div class="row">
+          <button class="mdst-button--solid" data-close>确认</button>
+          <button class="mdst-button--borderless" data-close>取消</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Optional: data attributes do the work. Drop this file and the CSS still works. -->
+    <script src="../dist/noll.js"></script>
+  </body>
+</html>

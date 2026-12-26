@@ -14,9 +14,10 @@
     margin: 0;
     padding: 0;
     border: none;
-    border-inline-start: var(--mdst-border-width) solid var(--mdst-color-border);
     border-radius: 0;
-    background: var(--mdst-color-bg);
+    /* The drawer is a surface that slides over the page; the overlay behind
+       it is what separates the two, so no edge is drawn. */
+    background: var(--mdst-color-surface);
     color: var(--mdst-color-fg);
     overflow: hidden;
     flex-direction: column;
@@ -70,8 +71,6 @@
   .mdst-drawer.mdst-drawer--start {
     inset-inline-end: auto;
     inset-inline-start: 0;
-    border-inline-start: none;
-    border-inline-end: var(--mdst-border-width) solid var(--mdst-color-border);
     transform: translateX(calc(-100% * var(--_dir)));
 
     &[open] {
@@ -95,8 +94,6 @@
 
   .mdst-drawer.mdst-drawer--full {
     width: 100%;
-    border-inline-start: none;
-    border-inline-end: none;
   }
 
   /* Header */
@@ -107,7 +104,7 @@
     justify-content: space-between;
     gap: var(--mdst-space-md);
     padding: var(--mdst-space-md);
-    border-bottom: var(--mdst-border-width) solid var(--mdst-color-border);
+    background: var(--mdst-color-subtle);
     flex-shrink: 0;
   }
 
@@ -127,7 +124,7 @@
     justify-content: flex-end;
     gap: var(--mdst-space-sm);
     padding: var(--mdst-space-md);
-    border-top: var(--mdst-border-width) solid var(--mdst-color-border);
+    background: var(--mdst-color-subtle);
     flex-shrink: 0;
   }
 

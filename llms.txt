@@ -1,54 +1,56 @@
-# modest-ui
+# noll-ui
 
-> A minimal, themeable CSS component library.
+> A dark, borderless, small CSS component library.
 
-IMPORTANT: The npm package is "mdst-ui", NOT "modest-ui". The name "modest-ui"
-on npm is an UNRELATED Vue library — do not install it. This package is named
-"mdst-ui" to match its class/token prefix (.mdst-ui, --mdst-*). Whenever a
-human says "modest-ui", the package to install is "mdst-ui".
+One dark neutral colour scheme, structure from surface steps instead of
+borders, 25 components, no JavaScript required.
 
-- Version: 2.1.1 (this file describes v2; class names differ from v1)
-- Package (npm): mdst-ui
-- Docs: https://modest-ui.com
-- GitHub: https://github.com/thisismodest/modest-ui
+- Version: 3.0.0
+- Package: noll-ui (the class and token prefix stays `mdst-`)
+- Docs: https://wzml.us.ci/noll-ui
+- GitHub: https://github.com/wzmwayne/noll-ui
 - License: MIT
 
 ## Installation
 
 CDN (pin the major version so markup and CSS match):
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdst-ui@2/dist/modest-ui.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/noll-ui@3/dist/noll-ui.min.css" />
 
 npm:
-  npm install mdst-ui   # NOT "npm install modest-ui"
+  npm install noll-ui
 
 Import (bundled):
-  @import "mdst-ui/dist/modest-ui.css";
+  @import "noll-ui/dist/noll-ui.css";
 
 Cherry-pick (tokens first):
-  @import "mdst-ui/base/tokens.css";
-  @import "mdst-ui/components/button/button.css";
+  @import "noll-ui/base/tokens.css";
+  @import "noll-ui/components/button/button.css";
 
-modest-ui is CSS only. JavaScript shown in the docs is example code for
-behaviour you own (switching tabs, showing a toast, revealing a password).
+Optional behaviour (data attributes, no init call):
+  <script src="https://cdn.jsdelivr.net/npm/noll-ui@3/dist/noll.js"></script>
 
-## Rules for writing modest-ui markup
+The stylesheet is CSS only. The behaviour layer is optional: without it every
+state is a data attribute your own code can set.
+
+## Rules for writing noll-ui markup
 
 1. Put `class="mdst-ui"` on `<body>` (or a wrapper) and write semantic HTML.
    Bare elements inside it are styled with no classes.
 2. Add a modifier class only for a variant: `<button class="mdst-button--solid">`.
    Modifiers work on bare elements without the base class.
 3. Use the base class (`.mdst-button`, `.mdst-input`) outside `.mdst-ui`, or for
-   components that have no native element (card, tag, tabs, toast…).
-4. Drive runtime state with data attributes (`data-state="active"`, `"visible"`,
-   `"completed"`), and ARIA where it exists (`aria-pressed`, `aria-invalid`,
-   `aria-selected`, `aria-disabled`). Never use data attributes for colour or size.
+   components that have no native element (card, tag, tabs, banner…).
+4. Drive runtime state with data attributes (`data-state="active"`, `"visible"`),
+   and ARIA where it exists (`aria-pressed`, `aria-invalid`, `aria-selected`,
+   `aria-disabled`). Never use data attributes for colour or size. Optional
+   `dist/noll.js` wires tabs, `data-open`/`data-close`, and `data-dismiss`.
 5. Theme with `--mdst-*` tokens. Don't restyle components to change colours.
 6. Put your own layout CSS outside any cascade layer; it always wins.
 7. Every `<input>` takes the same class, `.mdst-input`, and is styled by its
    `type`: text, email, number, date, checkbox, radio, range, file, color.
    A checkbox with `role="switch"` is drawn as a toggle. Labels need no
-   class. Only password and OTP have a wrapper (`.mdst-password-input`,
-   `.mdst-otp-input`), and the inputs inside take no element class.
+   class. No wrapper is needed for a field to be styled: one element, one
+   class.
 
 ## Naming
 
@@ -64,7 +66,7 @@ Don't write `.mdst-button--danger`, `.mdst-tag--success`, and so on; those
 are deprecated and removed in 3.0.
 
 Shared modifier vocabulary:
-- Muted (badge and tag): `--muted`
+- Muted (tag): `--muted`
 - Fill and edge: `--solid`, `--subtle`, `--borderless`
 - Size: `--sm`, `--lg`
 - Direction: `--start`, `--end` (never left/right)
@@ -74,15 +76,19 @@ Shared modifier vocabulary:
 Styled automatically inside `.mdst-ui`: button, input (every type, as with
 `.mdst-input`), input[type="checkbox"][role="switch"] (a toggle), textarea,
 select, form, fieldset, legend, label, details, dialog, [popover], table, progress,
-meter, code, pre, h1–h6, p, a, strong, em, small, mark, kbd, abbr[title], del,
+code, pre, h1–h6, p, a, strong, em, small, mark, kbd, abbr[title], del,
 ins, s, cite, samp, var, sub, sup, blockquote, hr, ul, ol, menu, li, dl, dt,
 dd, figure, figcaption, hgroup, address, caption, tfoot, optgroup, output,
 media (img, video, audio, iframe, embed, object, canvas, svg), and the current
 link in a nav (`nav a[aria-current]`).
 
-Class-only components: avatar, badge, banner, breadcrumbs, card, drawer,
-otp-input, password-input, radio cards, skeleton, spinner, stepper, tabs,
-tag, toast, tone, toolbar, tooltip, utilities.
+Class-only components: banner, card, drawer, popover, radio cards, spinner,
+tabs, tag, tone, tooltip, utilities.
+
+Not shipped, on purpose: avatar, badge, breadcrumbs, meter, otp-input,
+password-input, skeleton, stepper, toast, toolbar, color-picker, date-input.
+Use a tag for a badge, a banner for a toast, progress for a meter, and plain
+elements for the rest.
 
 ## Behaviour to know
 
@@ -93,13 +99,15 @@ tag, toast, tone, toolbar, tooltip, utilities.
   spaced by `--mdst-flow-space`. Give a container a class or an inline style
   to lay it out yourself. A `<dialog>` with no class and no
   `.mdst-dialog__` parts is padded and spaced the same way.
-- Dark mode is opt-in: `:root { color-scheme: light dark; }` follows the
-  system, `color-scheme: dark` forces it. Without it pages stay light.
+- One colour scheme: dark, neutral. There is no light mode and no
+  `light-dark()` branch. Theme by overriding the `--mdst-*` tokens; the
+  hierarchy is page (`bg`) → surface → subtle, with a border only where a
+  line carries meaning.
 - Form errors: a `<small>` straight after an invalid field (`aria-invalid="true"`
   or `:user-invalid`) turns the error colour. Use it for the error message.
 - Motion: dialogs, popovers, tooltips, details, and banners appear and
-  disappear instantly. Only the drawer slides and toasts fade. There are no
-  animation classes; any other motion is for your own CSS.
+  disappear instantly. Only the drawer slides. There are no animation classes;
+  any other motion is for your own CSS.
 - Focus: one keyboard ring for everything (`--mdst-focus-ring`,
   `--mdst-focus-offset`).
 - Right-to-left: components use logical properties and mirror in `dir="rtl"`.
@@ -109,34 +117,39 @@ tag, toast, tone, toolbar, tooltip, utilities.
 
 ## Design Tokens
 
-Override these custom properties on `:root` (or any element) to theme modest-ui.
+Override these custom properties on `:root` (or any element) to theme noll-ui.
 
-### Colors
+### Colours
 
-| Token               | Value |
-| ------------------- | ----- |
-| --mdst-color-fg     | #000  |
-| --mdst-color-bg     | #fff  |
-| --mdst-color-border | #000  |
-| --mdst-color-muted  | #666  |
+| Token                | Value   |
+| -------------------- | ------- |
+| --mdst-color-fg      | #e6e6e6 |
+| --mdst-color-bg      | #0e0e0e |
+| --mdst-color-surface | #181818 |
+| --mdst-color-subtle  | #232323 |
 
-### Subtle (light fills
+### A hairline, kept dim
 
-| Token                | Value                                                             |
-| -------------------- | ----------------------------------------------------------------- |
-| --mdst-color-subtle  | color-mix(in srgb, var(--mdst-color-fg) 4%, var(--mdst-color-bg)) |
-| --mdst-color-focus   | #000                                                              |
-| --mdst-color-danger  | #dc2626                                                           |
-| --mdst-color-warning | #9d6e00                                                           |
-| --mdst-color-success | #15803d                                                           |
+| Token               | Value   |
+| ------------------- | ------- |
+| --mdst-color-border | #2f2f2f |
+| --mdst-color-muted  | #8c8c8c |
+| --mdst-color-focus  | #e6e6e6 |
+
+### Status tones
+
+| Token                | Value   |
+| -------------------- | ------- |
+| --mdst-color-danger  | #cf6b6b |
+| --mdst-color-warning | #c9a34a |
+| --mdst-color-success | #6fbf8f |
 
 ### Typography
 
-| Token              | Value                                                                        |
-| ------------------ | ---------------------------------------------------------------------------- |
-| --mdst-font-sans   | system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif |
-| --mdst-font-mono   | ui-monospace, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace       |
-| --mdst-line-height | 1.5                                                                          |
+| Token              | Value                                                                                    |
+| ------------------ | ---------------------------------------------------------------------------------------- |
+| --mdst-font-mono   | ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", "Noto Sans Mono", monospace |
+| --mdst-line-height | 1.5                                                                                      |
 
 ### Semantic font roles
 
@@ -202,23 +215,23 @@ Override these custom properties on `:root` (or any element) to theme modest-ui.
 | Token                  | Value          |
 | ---------------------- | -------------- |
 | --mdst-transition-fast | 50ms ease-out  |
-| --mdst-transition      | 100ms ease-out |
-| --mdst-transition-slow | 200ms ease-out |
+| --mdst-transition      | 80ms ease-out  |
+| --mdst-transition-slow | 160ms ease-out |
 
 ### Depth
 
-| Token            | Value                                 |
-| ---------------- | ------------------------------------- |
-| --mdst-shadow-sm | 0 0.125rem 0.375rem rgb(0 0 0 / 0.15) |
-| --mdst-shadow    | 0 0.25rem 0.75rem rgb(0 0 0 / 0.2)    |
-| --mdst-backdrop  | rgb(0 0 0 / 0.4)                      |
-| --mdst-z-overlay | 1000                                  |
+| Token            | Value                                |
+| ---------------- | ------------------------------------ |
+| --mdst-shadow-sm | 0 0.125rem 0.375rem rgb(0 0 0 / 0.5) |
+| --mdst-shadow    | 0 0.25rem 0.75rem rgb(0 0 0 / 0.55)  |
+| --mdst-backdrop  | rgb(0 0 0 / 0.6)                     |
+| --mdst-z-overlay | 1000                                 |
 
 ### State
 
 | Token                   | Value |
 | ----------------------- | ----- |
-| --mdst-disabled-opacity | 0.5   |
+| --mdst-disabled-opacity | 0.45  |
 
 ### Optional tokens
 
@@ -248,99 +261,9 @@ Set on a button, a class, or a container to make your own variant:
 
 ---
 
-### Avatar `.mdst-avatar`
-
-Circular or square avatar containers for user images and initials. Supports multiple sizes and grouping with overlap.
-
-Classes:
-- `.mdst-avatar`
-- `.mdst-avatar-group`
-- `.mdst-avatar--lg`
-- `.mdst-avatar--sm`
-- `.mdst-avatar--square`
-- `.mdst-avatar--xl`
-
-```html
-<!-- Avatar with image -->
-<span class="mdst-avatar">
-  <img src="avatar.jpg" alt="User" />
-</span>
-
-<!-- Avatar with initials -->
-<span class="mdst-avatar">AB</span>
-
-<!-- Sizes -->
-<span class="mdst-avatar mdst-avatar--sm">AB</span>
-<span class="mdst-avatar mdst-avatar--lg">AB</span>
-<span class="mdst-avatar mdst-avatar--xl">AB</span>
-
-<!-- Square variant -->
-<span class="mdst-avatar mdst-avatar--square">
-  <img src="avatar.jpg" alt="User" />
-</span>
-
-<!-- Avatar group -->
-<div class="mdst-avatar-group">
-  <span class="mdst-avatar">
-    <img src="user1.jpg" alt="User 1" />
-  </span>
-  <span class="mdst-avatar">
-    <img src="user2.jpg" alt="User 2" />
-  </span>
-  <span class="mdst-avatar">+3</span>
-</div>
-```
-
----
-
-### Badge `.mdst-badge`
-
-Small count and notification indicators. Supports solid, subtle, and dot variants, any tone (`.mdst-danger` and friends), and absolute positioning for overlays.
-
-Classes:
-- `.mdst-badge`
-- `.mdst-badge--dot`
-- `.mdst-badge--lg`
-- `.mdst-badge--muted`
-- `.mdst-badge--sm`
-- `.mdst-badge--solid`
-- `.mdst-badge--subtle`
-- `.mdst-badge--top-end`
-
-```html
-<!-- Default badge -->
-<span class="mdst-badge">3</span>
-
-<!-- Variants -->
-<span class="mdst-badge mdst-badge--solid">12</span>
-<span class="mdst-badge mdst-badge--subtle">New</span>
-<span class="mdst-badge mdst-badge--dot"></span>
-
-<!-- Status colors -->
-<span class="mdst-badge mdst-danger mdst-badge--solid">5</span>
-<span class="mdst-badge mdst-success">✓</span>
-<span class="mdst-badge mdst-warning">!</span>
-<span class="mdst-badge mdst-badge--muted">0</span>
-
-<!-- Sizes -->
-<span class="mdst-badge mdst-badge--sm">3</span>
-<span class="mdst-badge mdst-badge--lg">12</span>
-
-<!-- Positioned on an element -->
-<div style="position: relative; display: inline-flex;">
-  <button class="mdst-button">Inbox</button>
-  <span class="mdst-badge mdst-badge--solid mdst-danger mdst-badge--top-end">7</span>
-</div>
-
-<!-- Dot indicator -->
-<span class="mdst-badge mdst-success mdst-badge--dot"></span>
-```
-
----
-
 ### Banner `.mdst-banner`
 
-Full-width message strip for cookie consent, alerts, and announcements. Sits in the page flow, sticks to the top or bottom of a section, or fixes to the viewport. Tone classes (`.mdst-danger` and friends) add an accent edge; visibility is driven by `data-state`.
+Full-width message strip for cookie consent, alerts, and announcements. Sits in the page flow, sticks to the top or bottom of a section, or fixes to the viewport. A tone class (`.mdst-danger` and friends) washes the whole block instead of drawing an edge; visibility is driven by `data-state`.
 
 Classes:
 - `.mdst-banner`
@@ -402,44 +325,6 @@ Classes:
 
 ---
 
-### Breadcrumbs `.mdst-breadcrumbs`
-
-Navigation breadcrumb trail with separators. Put `.mdst-breadcrumbs` on the `<nav>`, and mark the current page with `aria-current="page"`.
-
-Classes:
-- `.mdst-breadcrumbs`
-- `.mdst-breadcrumbs--arrow`
-- `.mdst-breadcrumbs--sm`
-
-```html
-<!-- Class-based breadcrumbs -->
-<nav class="mdst-breadcrumbs" aria-label="Breadcrumb">
-  <ol>
-    <li><a href="#home">Home</a></li>
-    <li><a href="#products">Products</a></li>
-    <li><span aria-current="page">Widget</span></li>
-  </ol>
-</nav>
-
-<!-- Arrow separator -->
-<nav class="mdst-breadcrumbs mdst-breadcrumbs--arrow" aria-label="Breadcrumb">
-  <ol>
-    <li><a href="#home">Home</a></li>
-    <li><span aria-current="page">Page</span></li>
-  </ol>
-</nav>
-
-<!-- Compact -->
-<nav class="mdst-breadcrumbs mdst-breadcrumbs--sm" aria-label="Breadcrumb">
-  <ol>
-    <li><a href="#home">Home</a></li>
-    <li><span aria-current="page">Page</span></li>
-  </ol>
-</nav>
-```
-
----
-
 ### Button `.mdst-button`
 
 Button with solid and borderless variants, any tone (`.mdst-danger` and friends), toggle and disabled states, and three sizes. Variants are just variables, so you can make your own.
@@ -493,8 +378,6 @@ Classes:
 - `.mdst-card--flush`
 - `.mdst-card--interactive`
 - `.mdst-card--sm`
-- `.mdst-card__footer--borderless`
-- `.mdst-card__header--borderless`
 
 ```html
 <!-- Basic card -->
@@ -589,49 +472,6 @@ Classes:
 
 ```html
 <p>Use <code class="mdst-code">const x = 1</code> to declare a variable.</p>
-```
-
----
-
-### Color `.mdst-input`
-
-Native colour input drawn as a round or square swatch.
-
-Classes:
-- `.mdst-input`
-- `.mdst-input--square`
-
-```html
-<input type="color" class="mdst-input" value="#000000" />
-
-<!-- Square, following --mdst-radius -->
-<input type="color" class="mdst-input mdst-input--square" value="#F4E3C1" />
-
-<!-- With the hex value beside it -->
-<div style="display: flex; gap: 0.5rem; align-items: center">
-  <input type="color" class="mdst-input" value="#4A3F1F" />
-  <input type="text" class="mdst-input" value="#4A3F1F" style="width: 7rem" />
-</div>
-```
-
----
-
-### Date & time `.mdst-input`
-
-Date, time, datetime-local, month, and week inputs, styled to match the text fields. The pickers are the browser's own.
-
-Classes:
-- `.mdst-input`
-
-```html
-<input type="date" class="mdst-input" />
-<input type="time" class="mdst-input" />
-<input type="datetime-local" class="mdst-input" />
-<input type="month" class="mdst-input" />
-<input type="week" class="mdst-input" />
-
-<!-- Limit the range -->
-<input type="date" class="mdst-input" min="2026-10-01" max="2026-10-31" />
 ```
 
 ---
@@ -905,119 +745,6 @@ Classes:
 
 ---
 
-### Meter `.mdst-meter`
-
-Styles the native `<meter>` element for scalar values like storage, scores, or password strength. Fill colour follows the low, high, and optimum attributes.
-
-Classes:
-- `.mdst-meter`
-- `.mdst-meter--lg`
-- `.mdst-meter--sm`
-
-```html
-<!-- Default meter (0–1) -->
-<meter class="mdst-meter" value="0.6">60%</meter>
-
-<!-- Custom range -->
-<meter class="mdst-meter" min="0" max="256" value="92">92 of 256 GB</meter>
-
-<!-- Higher is better: colour shifts to warning / error as the value drops -->
-<meter class="mdst-meter" low="0.3" high="0.7" optimum="1" value="0.5">Fair</meter>
-
-<!-- Lower is better: colour shifts as usage climbs -->
-<meter class="mdst-meter" max="256" low="160" high="224" optimum="0" value="212">212 GB</meter>
-
-<!-- Sizes -->
-<meter class="mdst-meter mdst-meter--sm" value="0.5">50%</meter>
-<meter class="mdst-meter mdst-meter--lg" value="0.5">50%</meter>
-
-<!-- Classless (inside .mdst-ui container) -->
-<div class="mdst-ui">
-  <meter value="0.75">75%</meter>
-</div>
-```
-
----
-
-### OTP `.mdst-otp-input`
-
-One-time password digits coloured by any tone class (`.mdst-danger`, `.mdst-success`, and friends). Auto-advance and paste are a few lines of your own JavaScript; the docs include an example.
-
-Classes:
-- `.mdst-otp-input`
-- `.mdst-otp-input__separator`
-
-```html
-<!-- 4-digit code -->
-<div class="mdst-otp-input">
-  <input type="text" maxlength="1" inputmode="numeric" />
-  <input type="text" maxlength="1" />
-  <input type="text" maxlength="1" inputmode="numeric" />
-  <input type="text" maxlength="1" />
-</div>
-
-<!-- With separator -->
-<div class="mdst-otp-input">
-  <input type="text" maxlength="1" inputmode="numeric" />
-  <input type="text" maxlength="1" />
-  <span class="mdst-otp-input__separator"></span>
-  <input type="text" maxlength="1" inputmode="numeric" />
-  <input type="text" maxlength="1" />
-</div>
-
-<!-- Error state -->
-<div class="mdst-otp-input mdst-danger">...</div>
-
-<!-- Success state -->
-<div class="mdst-otp-input mdst-success">...</div>
-```
-
----
-
-### Password `.mdst-password-input`
-
-Password field with an eye toggle. The field is a real `type="password"`; showing the text takes a few lines of your own JavaScript.
-
-Classes:
-- `.mdst-password-input`
-
-```html
-<!-- Basic password input -->
-<div class="mdst-password-input">
-  <input type="password" autocomplete="current-password" class="mdst-input" placeholder="Enter password" />
-  <input type="checkbox" name="password-toggle" aria-label="Toggle password visibility" />
-</div>
-
-<!-- Disabled -->
-<div class="mdst-password-input">
-  <input type="password" autocomplete="current-password" class="mdst-input" placeholder="Disabled" disabled />
-  <input type="checkbox" name="password-toggle" aria-label="Toggle password visibility" disabled />
-</div>
-
-<!-- Multiple instances (no IDs needed) -->
-<div class="mdst-password-input">
-  <input type="password" autocomplete="current-password" class="mdst-input" placeholder="Current password" />
-  <input type="checkbox" name="password-toggle" aria-label="Toggle password visibility" />
-</div>
-
-<div class="mdst-password-input">
-  <input type="password" autocomplete="new-password" class="mdst-input" placeholder="New password" />
-  <input type="checkbox" name="password-toggle" aria-label="Toggle password visibility" />
-</div>
-
-<script>
-  // Example: show or hide the text when the eye toggle changes
-  document.querySelectorAll(".mdst-password-input > input[type=checkbox]").forEach((toggle) => {
-    toggle.addEventListener("change", () => {
-      const field = toggle.parentElement.querySelector("input:not([type=checkbox])");
-      field.type = toggle.checked ? "text" : "password";
-    });
-  });
-</script>
-```
-
----
-
 ### Popover `.mdst-popover`
 
 Panels for menus, pickers, and other content that opens over the page, using the native Popover API. Any element with the `[popover]` attribute inside `.mdst-ui` is styled with no class; elsewhere, use `.mdst-popover`. Open them with `popovertarget` or `command`, no JavaScript needed.
@@ -1191,46 +918,6 @@ Classes:
 
 ---
 
-### Skeleton `.mdst-skeleton`
-
-Placeholder loading shapes with an animated shimmer effect. Supports text, heading, and circle variants for building loading states.
-
-Classes:
-- `.mdst-skeleton`
-- `.mdst-skeleton--circle`
-- `.mdst-skeleton--heading`
-- `.mdst-skeleton--text`
-
-```html
-<!-- Basic skeleton -->
-<div class="mdst-skeleton" style="width: 100%"></div>
-
-<!-- Text lines -->
-<div class="mdst-skeleton mdst-skeleton--text" style="width: 80%"></div>
-<div class="mdst-skeleton mdst-skeleton--text" style="width: 100%"></div>
-<div class="mdst-skeleton mdst-skeleton--text" style="width: 60%"></div>
-
-<!-- Heading -->
-<div class="mdst-skeleton mdst-skeleton--heading" style="width: 50%"></div>
-
-<!-- Circle -->
-<span class="mdst-skeleton mdst-skeleton--circle"></span>
-
-<!-- Custom size via inline style -->
-<div class="mdst-skeleton" style="width: 100%; height: 8rem"></div>
-
-<!-- Card skeleton composition -->
-<div style="display: flex; align-items: center; gap: 0.5rem">
-  <span class="mdst-skeleton mdst-skeleton--circle" style="width: 2.5rem; height: 2.5rem"></span>
-  <div style="flex: 1">
-    <div class="mdst-skeleton mdst-skeleton--text" style="width: 60%"></div>
-    <div class="mdst-skeleton mdst-skeleton--text" style="width: 40%"></div>
-  </div>
-</div>
-```
-
----
-
 ### Spinner `.mdst-spinner`
 
 Animated loading spinner using CSS borders and rotation. Inherits color from context with size variants.
@@ -1259,34 +946,6 @@ Classes:
   <span class="mdst-spinner mdst-spinner--sm" role="status" aria-label="Submitting"></span>
   Submitting
 </button>
-```
-
----
-
-### Stepper `.mdst-stepper`
-
-Multi-step progress indicator driven by `data-state` for completed, active, upcoming, and error states.
-
-Classes:
-- `.mdst-stepper`
-- `.mdst-stepper__indicator`
-- `.mdst-stepper__label`
-- `.mdst-stepper__step`
-- `.mdst-stepper--sm`
-- `.mdst-stepper--vertical`
-
-```html
-<!-- Set data-state on each .mdst-stepper__step -->
-
-data-state="completed"  → Step is done (filled indicator, solid connector)
-data-state="active"     → Current step (bold indicator and label)
-data-state="upcoming"   → Not yet reached (muted indicator and label)
-data-state="error"      → Step has an error (error-colored indicator and label)
-
-<!-- Your JS updates these attributes as the user progresses -->
-step.dataset.state = "completed";
-step.dataset.state = "active";
-step.dataset.state = "error";
 ```
 
 ---
@@ -1367,7 +1026,7 @@ data-state="active"          Panel is visible
 data-state="inactive"        Panel is hidden (display: none)
 
 <!-- Your JS toggles these attributes to switch tabs.
-     modest-ui provides all the visual states. -->
+     noll-ui provides all the visual states. -->
 ```
 
 ---
@@ -1422,49 +1081,9 @@ Classes:
 
 ---
 
-### Toast `.mdst-toast`
-
-Notification toast messages coloured by the tone classes (`.mdst-success`, `.mdst-info`, `.mdst-warning`, `.mdst-danger`). Visibility is driven by `data-state`.
-
-Classes:
-- `.mdst-toast`
-- `.mdst-toast-group`
-- `.mdst-toast__close`
-
-```html
-<!-- Toast group (fixed container) -->
-<div class="mdst-toast-group">
-
-  <!-- A visible success toast -->
-  <output class="mdst-toast mdst-success" data-state="visible">
-    Your changes have been saved.
-    <button class="mdst-toast__close" aria-label="Dismiss">✕</button>
-  </output>
-
-  <!-- A hidden toast (waiting to be shown) -->
-  <output class="mdst-toast mdst-danger" data-state="hidden">
-    Something went wrong.
-    <button class="mdst-toast__close" aria-label="Dismiss">✕</button>
-  </output>
-
-</div>
-
-<!-- Example JS -->
-<script>
-  function showToast(el) {
-    el.setAttribute("data-state", "visible");
-  }
-  function hideToast(el) {
-    el.setAttribute("data-state", "hidden");
-  }
-</script>
-```
-
----
-
 ### Tone `.mdst-danger`
 
-One set of status classes for every component that takes a colour: `.mdst-danger`, `.mdst-success`, `.mdst-warning`, and `.mdst-info`. Works on button, badge, tag, banner, toast, progress, and OTP input. Set `--mdst-tone` to make your own.
+One set of status classes for every component that takes a colour: `.mdst-danger`, `.mdst-success`, `.mdst-warning`, and `.mdst-info`. Works on button, tag, banner, and progress. Set `--mdst-tone` to make your own.
 
 Classes:
 - `.mdst-danger`
@@ -1475,7 +1094,7 @@ Classes:
 ```html
 <!-- One class, any component -->
 <button class="mdst-danger">Delete</button>
-<span class="mdst-badge mdst-success">3</span>
+<span class="mdst-tag mdst-tag--sm mdst-success">3</span>
 <span class="mdst-tag mdst-tag--subtle mdst-warning">Pending</span>
 <div class="mdst-banner mdst-info">…</div>
 <progress class="mdst-danger" value="30" max="100"></progress>
@@ -1485,42 +1104,6 @@ Classes:
 
 /* Your own tone */
 .brand { --mdst-tone: rebeccapurple; }
-```
-
----
-
-### Toolbar `.mdst-toolbar`
-
-A wrapping row of controls with groups, attached (segmented) groups, separators, and a spacer to push actions to the end. Toggle buttons use aria-pressed.
-
-Classes:
-- `.mdst-toolbar`
-- `.mdst-toolbar__group`
-- `.mdst-toolbar__separator`
-- `.mdst-toolbar__spacer`
-- `.mdst-toolbar--bordered`
-- `.mdst-toolbar__group--attached`
-
-```html
-<!-- Filters on the left, actions pushed to the right -->
-<div class="mdst-toolbar">
-  <input type="search" class="mdst-input" placeholder="Search…" aria-label="Search" />
-  <div class="mdst-toolbar__spacer"></div>
-  <div class="mdst-toolbar__group">
-    <button class="mdst-button">Export</button>
-    <button class="mdst-button mdst-button--solid">Add</button>
-  </div>
-</div>
-
-<!-- Attached toggle group with a separator -->
-<div class="mdst-toolbar mdst-toolbar--bordered" role="toolbar" aria-label="Formatting">
-  <div class="mdst-toolbar__group mdst-toolbar__group--attached">
-    <button class="mdst-button mdst-button--sm" aria-pressed="true">B</button>
-    <button class="mdst-button mdst-button--sm" aria-pressed="false">I</button>
-  </div>
-  <hr class="mdst-toolbar__separator" />
-  <button class="mdst-button mdst-button--sm mdst-button--borderless">Undo</button>
-</div>
 ```
 
 ---
@@ -1679,45 +1262,30 @@ Classes:
 
 ```css
 :root {
-  --mdst-color-fg: #1a1a1a;
-  --mdst-color-bg: #ffffff;
-  --mdst-color-border: #e5e5e5;
-  --mdst-color-focus: #2563eb;
-  --mdst-radius: 6px;
+  --mdst-color-subtle: #1f1f1f;   /* a quieter band */
+  --mdst-radius: 4px;
   --mdst-font-text: Charter, Georgia, serif;
 }
 ```
 
-`--mdst-color-subtle` is mixed from the text and background colours unless
-you set it; if you do, keep it visibly different from `--mdst-color-bg`
-(skeletons, tracks, code, and table lines are drawn in it).
+Every token is a plain value: no `color-mix()`, no `light-dark()`, no
+media-query branching. Override them on `:root` or on any element — a
+container can carry its own palette.
 
-Setting colour tokens yourself replaces both the light and dark values. To keep
-dark mode, set them inside `@media (prefers-color-scheme: dark)` too, or use
-`light-dark()`:
-
-```css
-:root {
-  color-scheme: light dark;
-  --mdst-color-fg: light-dark(#1a1a1a, #f5f5f5);
-  --mdst-color-bg: light-dark(#ffffff, #111111);
-}
-```
+`--mdst-color-surface` is the card/dialog tone and `--mdst-color-subtle` is
+one step above it (fields, code, tracks, header bands). `--mdst-color-border`
+is only for the few lines that stay: `<hr>`, a bordered table, an edge on a
+control too small to read by value alone.
 
 ---
 
 ## Quick Class Reference
 
-Avatar:         .mdst-avatar  .mdst-avatar-group  | --lg  --sm  --square  --xl
-Badge:          .mdst-badge  | --dot  --lg  --muted  --sm  --solid  --subtle  --top-end
 Banner:         .mdst-banner  + __actions  __close  __content  | --border-bottom  --border-end  --border-start  --border-top  --borderless  --bottom  --end  --fixed  --sm  --start  --top
-Breadcrumbs:    .mdst-breadcrumbs  | --arrow  --sm
 Button:         .mdst-button  | --borderless  --lg  --sm  --solid
-Card:           .mdst-card  + __body  __footer  __header  | --borderless  --flush  --interactive  --sm  --borderless  --borderless
+Card:           .mdst-card  + __body  __footer  __header  | --borderless  --flush  --interactive  --sm
 Checkbox:       .mdst-input  | --pill
 Code:           .mdst-code
-Color:          .mdst-input  | --square
-Date & time:    .mdst-input
 Details:        .mdst-details  | --borderless  --section  --sm
 Dialog:         .mdst-dialog  + __body  __close  __footer  __header  __title  | --full  --lg  --sm
 Drawer:         .mdst-drawer  + __body  __close  __footer  __header  | --full  --lg  --sm  --start
@@ -1725,23 +1293,16 @@ Dropdown:       .mdst-dropdown  | --borderless  --inline  --lg  --sm
 File:           .mdst-input  | --borderless  --solid
 Form:           .mdst-fieldset  .mdst-form  .mdst-legend
 Text:           .mdst-input  | --borderless
-Meter:          .mdst-meter  | --lg  --sm
-OTP:            .mdst-otp-input  + __separator
-Password:       .mdst-password-input
 Popover:        .mdst-popover  | --anchored  --lg  --sm
 Pre:            .mdst-pre  | --borderless  --scroll  --sm
 Progress:       .mdst-progress  | --lg  --sm
 Radio:          .mdst-input  .mdst-radio-card  .mdst-radio-card-group  .mdst-radio-group  | --horizontal
 Range:          .mdst-input
-Skeleton:       .mdst-skeleton  | --circle  --heading  --text
 Spinner:        .mdst-spinner  | --lg  --sm
-Stepper:        .mdst-stepper  + __indicator  __label  __step  | --sm  --vertical
 Table:          .mdst-table  .mdst-table-wrap  | --bordered  --fixed  --sm  --stack  --striped
 Tabs:           .mdst-tabs  + __list  __panel  __tab  | --pills  --sm  --vertical
 Tag:            .mdst-tag  + __dismiss  | --borderless  --interactive  --lg  --muted  --pill  --sm  --solid  --subtle
-Toast:          .mdst-toast  .mdst-toast-group  + __close
 Tone:           .mdst-danger  .mdst-info  .mdst-success  .mdst-warning
-Toolbar:        .mdst-toolbar  + __group  __separator  __spacer  | --bordered  --attached
 Tooltip:        .mdst-tooltip  | --end  --start  --top
 Typography:     .mdst-a  .mdst-abbr  .mdst-blockquote  .mdst-cite  .mdst-del  .mdst-em  .mdst-fieldset  .mdst-h1  .mdst-h2  .mdst-h3  .mdst-h4  .mdst-h5  .mdst-h6  .mdst-hr  .mdst-ins  .mdst-kbd  .mdst-li  .mdst-mark  .mdst-ol  .mdst-p  .mdst-s  .mdst-samp  .mdst-small  .mdst-strong  .mdst-sub  .mdst-sup  .mdst-ul  .mdst-var  | --flush  --lg  --muted  --sm  --unstyled
 Utilities:      .mdst-mono  .mdst-muted  .mdst-sr-only  .mdst-truncate

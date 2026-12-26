@@ -13,7 +13,8 @@
     font-size: inherit;
     line-height: var(--mdst-line-height);
     color: var(--mdst-color-fg);
-    background-color: var(--mdst-color-bg);
+    /* One step lighter than the page, like a text field: no edge needed. */
+    background-color: var(--mdst-color-subtle);
     /* A single symmetrical down-pointing triangle, so it reads the same at
        either edge */
     background-image: conic-gradient(from -45deg at 50% 100%, var(--mdst-color-fg) 90deg, transparent 0);
@@ -27,7 +28,7 @@
     &:dir(rtl) {
       --_side: left;
     }
-    border: var(--mdst-border-width) solid var(--mdst-color-border);
+    border: var(--mdst-border-width) solid transparent;
     border-radius: var(--mdst-radius);
     cursor: pointer;
     transition: border-color var(--mdst-transition);

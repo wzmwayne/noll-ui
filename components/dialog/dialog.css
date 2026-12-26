@@ -4,9 +4,10 @@
   :where(.mdst-ui) dialog,
   .mdst-dialog {
     padding: 0;
-    border: var(--mdst-border-width) solid var(--mdst-color-border);
+    /* One surface step above the page, lifted by the backdrop. No outline. */
+    border: none;
     border-radius: var(--mdst-radius);
-    background: var(--mdst-color-bg);
+    background: var(--mdst-color-surface);
     color: var(--mdst-color-fg);
     max-width: min(90vw, 32rem);
     max-height: 90vh;
@@ -42,7 +43,8 @@
     justify-content: space-between;
     gap: var(--mdst-space-md);
     padding: var(--mdst-space-md);
-    border-bottom: var(--mdst-border-width) solid var(--mdst-color-border);
+    /* The title sits on its own step, so no rule is needed under it. */
+    background: var(--mdst-color-subtle);
   }
 
   :where(.mdst-ui) dialog .mdst-dialog__title,
@@ -97,7 +99,6 @@
     justify-content: flex-end;
     gap: var(--mdst-space-sm);
     padding: var(--mdst-space-md);
-    border-top: var(--mdst-border-width) solid var(--mdst-color-border);
   }
 
   /* Variants */

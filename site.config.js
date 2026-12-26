@@ -7,34 +7,40 @@ const pkg = JSON.parse(readFileSync(join(__dirname, "package.json"), "utf-8"));
 
 const version = pkg.version;
 
+// GitHub Pages serves a project site from a subpath, so every absolute link in
+// the built pages is prefixed with this. Set it to "" for a custom domain or a
+// user site (https://<user>.github.io).
+const base = process.env.SITE_BASE ?? "/noll-ui";
+
 export default {
-  url: "https://modest-ui.com",
+  base,
+  url: `https://wzml.us.ci${base}`,
   version,
-  // Pinned to the major version, so copied markup gets 2.x fixes but never a
+  // Pinned to the major version, so copied markup gets fixes but never a
   // breaking change
-  cdnUrl: `https://cdn.jsdelivr.net/npm/mdst-ui@${version.split(".")[0]}/dist/modest-ui.min.css`,
-  name: "modest-ui",
-  tagline: "A minimal, themeable CSS component library.",
+  cdnUrl: `https://cdn.jsdelivr.net/npm/${pkg.name}@${version.split(".")[0]}/dist/noll-ui.min.css`,
+  name: "noll-ui",
+  tagline: "A dark, borderless, small CSS component library.",
 
   pages: {
     intro: {
       title: "Introduction",
       description:
-        "A minimal, themeable CSS component library. Plain HTML gets styled, accessible components, with opt-in dark mode and no JavaScript. Theme it with CSS variables."
+        "One dark neutral colour scheme, structure from surface steps instead of borders, 25 components, and no JavaScript required. Theme it with CSS variables."
     },
     examples: {
       title: "Examples",
-      description: "Standalone pages built entirely with modest-ui components: landing pages, dashboards, blogs, and more."
+      description: "Standalone pages built entirely with noll-ui components: landing pages, dashboards, blogs, and more."
     },
     theme: {
       title: "Theme Playground",
       description: "Interactive theme playground to customise design tokens and generate CSS variables."
     },
-    // A working page: every HTML element, and whether modest-ui styles it.
+    // A working page: every HTML element, and whether noll-ui styles it.
     // Unlisted: no sidebar link, left out of the sitemap, and marked noindex.
     elements: {
       title: "HTML elements",
-      description: "Every HTML element rendered inside .mdst-ui, marked with whether modest-ui styles it.",
+      description: "Every HTML element rendered inside .mdst-ui, marked with whether noll-ui styles it.",
       unlisted: true
     }
   }

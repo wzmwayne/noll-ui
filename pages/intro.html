@@ -83,9 +83,67 @@
         margin-bottom: var(--mdst-space-md);
       }
 
-      /* Match the toggle to the command box height */
-      .home-install .mdst-toolbar {
-        font-size: inherit;
+      /* Page-local stand-ins for what the library no longer ships: an
+         avatar, a step list, and a spacer in a flex row. */
+      .home-avatar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        flex-shrink: 0;
+        background: var(--mdst-color-subtle);
+        font-size: var(--mdst-text-sm);
+        font-weight: 600;
+        line-height: 1;
+      }
+
+      .home-avatar--sm {
+        width: 2rem;
+        height: 2rem;
+        font-size: var(--mdst-text-xs);
+      }
+
+      .home-row__spacer {
+        flex: 1 1 0;
+      }
+
+      .home-steps {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--mdst-space-md);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: var(--mdst-text-sm);
+      }
+
+      .home-steps__step {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--mdst-space-xs);
+        color: var(--mdst-color-muted);
+      }
+
+      .home-steps__dot {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.5rem;
+        height: 1.5rem;
+        background: var(--mdst-color-subtle);
+        font-size: var(--mdst-text-xs);
+        font-weight: 600;
+      }
+
+      .home-steps__step[data-state="completed"],
+      .home-steps__step[data-state="active"] {
+        color: var(--mdst-color-fg);
+      }
+
+      .home-steps__step[data-state="active"] .home-steps__dot {
+        background: var(--mdst-color-fg);
+        color: var(--mdst-color-bg);
       }
 
       /* Command box + Copy button, joined like an attached segment */
@@ -603,7 +661,7 @@
       }
 
       /* Theme switches apply instantly: every element fading at once grates.
-         No !important needed: modest-ui sits in a cascade layer, so this
+         No !important needed: noll-ui sits in a cascade layer, so this
          unlayered rule beats every component's own transition. */
       .home-instant,
       .home-instant * {
@@ -640,21 +698,19 @@
           <p class="home-hero-lead">Write plain HTML with no classes and it’s styled. Add a class when you want a variant or more control.</p>
 
           <div class="home-install">
-            <div class="mdst-toolbar" role="group" aria-label="Install method">
-              <div class="mdst-toolbar__group mdst-toolbar__group--attached">
-                <button type="button" class="mdst-button" aria-pressed="true" data-install="npm">npm</button>
-                <button type="button" class="mdst-button" aria-pressed="false" data-install="cdn">CDN</button>
-              </div>
+            <div class="home-row" role="group" aria-label="Install method">
+              <button type="button" class="mdst-button" aria-pressed="true" data-install="npm">npm</button>
+              <button type="button" class="mdst-button" aria-pressed="false" data-install="cdn">CDN</button>
             </div>
             <div class="home-install-cmd">
-              <code id="install-cmd">npm install mdst-ui</code>
+              <code id="install-cmd">npm install noll-ui</code>
               <button type="button" class="mdst-button" data-copy-from="install-cmd">Copy</button>
             </div>
           </div>
 
           <div class="home-row">
             <a href="#builder" class="mdst-button mdst-button--solid">Build a page</a>
-            <a href="https://github.com/thisismodest/modest-ui" class="mdst-button">Star on GitHub</a>
+            <a href="https://github.com/wzmwayne/noll-ui" class="mdst-button">Star on GitHub</a>
             <a href="/llms.txt">or read the llms.txt</a>
           </div>
 
@@ -667,7 +723,7 @@
         <figure class="home-specimen" aria-label="One component shown in different themes">
           <div class="home-specimen-card" id="specimen">
             <div class="home-specimen-head">
-              <span class="mdst-avatar">JD</span>
+              <span class="home-avatar">JD</span>
               <div>
                 <strong>Jamie Doe</strong>
                 <small>Product designer</small>
@@ -699,9 +755,9 @@
         <h2 class="home-title" id="looks-heading">Try a theme</h2>
         <p class="home-intro">These are stock components, and each theme only changes a handful of CSS variables.</p>
 
-        <div class="mdst-toolbar home-themes" role="group" aria-label="Theme">
-          <div class="mdst-toolbar__group" id="theme-chips"></div>
-          <div class="mdst-toolbar__spacer"></div>
+        <div class="home-row home-themes" role="group" aria-label="Theme">
+          <span class="home-row" id="theme-chips"></span>
+          <span class="home-row__spacer"></span>
           <a href="/theme/" class="mdst-button mdst-button--sm mdst-button--borderless">Make your own →</a>
         </div>
 
@@ -717,13 +773,10 @@
                   Email
                   <input type="email" class="mdst-input" placeholder="you@example.com" autocomplete="off" />
                 </label>
-                <div class="home-field">
-                  <span>Password</span>
-                  <div class="mdst-password-input">
-                    <input type="password" class="mdst-input" placeholder="••••••••" autocomplete="off" aria-label="Password" />
-                    <input type="checkbox" aria-label="Toggle password visibility" />
-                  </div>
-                </div>
+                <label class="home-field">
+                  Password
+                  <input type="password" class="mdst-input" placeholder="••••••••" autocomplete="off" aria-label="Password" />
+                </label>
                 <label>
                   <input type="checkbox" class="mdst-input" checked />
                   Keep me signed in
@@ -737,13 +790,12 @@
 
             <!-- Team table -->
             <div class="mdst-card mdst-card--flush home-wide">
-              <div class="mdst-card__header">
-                <div class="mdst-toolbar">
-                  <p class="home-card-title">Team</p>
-                  <span class="mdst-badge mdst-badge--subtle">4</span>
-                  <div class="mdst-toolbar__spacer"></div>
-                  <button type="button" class="mdst-button mdst-button--sm mdst-button--solid">Invite</button>
-                </div>
+              <div class="mdst-card__header home-split">
+                <span class="home-row">
+                  <span class="home-card-title">Team</span>
+                  <span class="mdst-tag mdst-tag--sm">4</span>
+                </span>
+                <button type="button" class="mdst-button mdst-button--sm mdst-button--solid">Invite</button>
               </div>
               <div class="mdst-card__body">
                 <div class="mdst-table-wrap">
@@ -758,28 +810,28 @@
                     <tbody>
                       <tr>
                         <td>
-                          <span class="home-person"><span class="mdst-avatar mdst-avatar--sm">AK</span> Ada King</span>
+                          <span class="home-person"><span class="home-avatar home-avatar--sm">AK</span> Ada King</span>
                         </td>
                         <td>Owner</td>
                         <td><span class="mdst-tag mdst-tag--sm mdst-success">Online</span></td>
                       </tr>
                       <tr>
                         <td>
-                          <span class="home-person"><span class="mdst-avatar mdst-avatar--sm">LT</span> Linus T.</span>
+                          <span class="home-person"><span class="home-avatar home-avatar--sm">LT</span> Linus T.</span>
                         </td>
                         <td>Engineer</td>
                         <td><span class="mdst-tag mdst-tag--sm mdst-tag--muted">Away</span></td>
                       </tr>
                       <tr>
                         <td>
-                          <span class="home-person"><span class="mdst-avatar mdst-avatar--sm">GH</span> Grace H.</span>
+                          <span class="home-person"><span class="home-avatar home-avatar--sm">GH</span> Grace H.</span>
                         </td>
                         <td>Engineer</td>
                         <td><span class="mdst-tag mdst-tag--sm mdst-success">Online</span></td>
                       </tr>
                       <tr>
                         <td>
-                          <span class="home-person"><span class="mdst-avatar mdst-avatar--sm">MH</span> Margaret H.</span>
+                          <span class="home-person"><span class="home-avatar home-avatar--sm">MH</span> Margaret H.</span>
                         </td>
                         <td>Design</td>
                         <td><span class="mdst-tag mdst-tag--sm mdst-danger">Locked</span></td>
@@ -828,7 +880,7 @@
               <div class="mdst-card__header">
                 <div class="home-split">
                   <p class="home-card-title">Pro</p>
-                  <span class="mdst-badge mdst-badge--solid">Popular</span>
+                  <span class="mdst-tag mdst-tag--sm mdst-tag--solid">Popular</span>
                 </div>
               </div>
               <div class="mdst-card__body home-stack">
@@ -853,28 +905,16 @@
                 </div>
               </div>
               <div class="mdst-card__body home-stack">
-                <div class="mdst-stepper mdst-stepper--sm">
-                  <div class="mdst-stepper__step" data-state="completed">
-                    <div class="mdst-stepper__indicator">✓</div>
-                    <div class="mdst-stepper__label">Build</div>
-                  </div>
-                  <div class="mdst-stepper__step" data-state="completed">
-                    <div class="mdst-stepper__indicator">✓</div>
-                    <div class="mdst-stepper__label">Test</div>
-                  </div>
-                  <div class="mdst-stepper__step" data-state="active">
-                    <div class="mdst-stepper__indicator">3</div>
-                    <div class="mdst-stepper__label">Deploy</div>
-                  </div>
-                  <div class="mdst-stepper__step" data-state="upcoming">
-                    <div class="mdst-stepper__indicator">4</div>
-                    <div class="mdst-stepper__label">Live</div>
-                  </div>
-                </div>
+                <ol class="home-steps">
+                  <li class="home-steps__step" data-state="completed"><span class="home-steps__dot">✓</span>Build</li>
+                  <li class="home-steps__step" data-state="completed"><span class="home-steps__dot">✓</span>Test</li>
+                  <li class="home-steps__step" data-state="active"><span class="home-steps__dot">3</span>Deploy</li>
+                  <li class="home-steps__step" data-state="upcoming"><span class="home-steps__dot">4</span>Live</li>
+                </ol>
                 <progress class="mdst-progress" value="68" max="100">68%</progress>
                 <div class="home-field">
                   <div class="home-split"><span>Storage</span><span class="home-muted">212 of 256 GB</span></div>
-                  <meter class="mdst-meter" max="256" low="160" high="224" optimum="0" value="212">212 GB</meter>
+                  <progress class="mdst-progress" max="256" value="212">212 GB</progress>
                 </div>
               </div>
             </div>
@@ -885,14 +925,12 @@
                 <p class="home-card-title">Feedback</p>
               </div>
               <div class="mdst-card__body home-stack">
-                <output class="mdst-toast mdst-success" data-state="visible">
-                  Changes saved.
-                  <button type="button" class="mdst-toast__close" aria-label="Dismiss">✕</button>
-                </output>
-                <output class="mdst-toast mdst-danger" data-state="visible">
-                  Payment failed.
-                  <button type="button" class="mdst-toast__close" aria-label="Dismiss">✕</button>
-                </output>
+                <div class="mdst-banner mdst-success mdst-banner--sm" role="status">
+                  <div class="mdst-banner__content"><p>Changes saved.</p></div>
+                </div>
+                <div class="mdst-banner mdst-danger mdst-banner--sm" role="status">
+                  <div class="mdst-banner__content"><p>Payment failed.</p></div>
+                </div>
                 <div class="home-row">
                   <span class="mdst-tag mdst-tag--subtle">design</span>
                   <span class="mdst-tag mdst-tag--subtle">v2</span>
@@ -913,7 +951,7 @@
         <p class="home-intro">Write normal HTML, and add a class when you want a variant.</p>
 
         <div class="mdst-tabs mdst-tabs--pills" data-home-tabs>
-          <div class="mdst-tabs__list" role="tablist" aria-label="How modest-ui works">
+          <div class="mdst-tabs__list" role="tablist" aria-label="How noll-ui works">
             <button
               type="button"
               class="mdst-tabs__tab"
@@ -1046,36 +1084,24 @@
 
           <div class="mdst-tabs__panel" role="tabpanel" id="layer-3" aria-labelledby="layer-3-tab" data-state="inactive">
             <div class="home-demo">
-              <pre><code>&lt;div class="mdst-stepper"&gt;
-  &lt;div class="mdst-stepper__step"
-       data-state="completed"&gt;…&lt;/div&gt;
-  &lt;div class="mdst-stepper__step"
-       data-state="active"&gt;…&lt;/div&gt;
-  &lt;div class="mdst-stepper__step"
-       data-state="upcoming"&gt;…&lt;/div&gt;
-&lt;/div&gt;
+              <pre><code>&lt;ol class="steps"&gt;
+  &lt;li data-state="completed"&gt;Account&lt;/li&gt;
+  &lt;li data-state="active"&gt;Team&lt;/li&gt;
+  &lt;li data-state="upcoming"&gt;Launch&lt;/li&gt;
+&lt;/ol&gt;
 
 &lt;script&gt;
   // Bring any JS (or none).
   // We style every state.
-  step.dataset.state = "completed";
+  steps[1].dataset.state = "completed";
 &lt;/script&gt;</code></pre>
               <div class="home-result">
                 <span class="home-result-label">Result · try it</span>
-                <div class="mdst-stepper" id="demo-stepper">
-                  <div class="mdst-stepper__step" data-state="completed">
-                    <div class="mdst-stepper__indicator">1</div>
-                    <div class="mdst-stepper__label">Account</div>
-                  </div>
-                  <div class="mdst-stepper__step" data-state="active">
-                    <div class="mdst-stepper__indicator">2</div>
-                    <div class="mdst-stepper__label">Team</div>
-                  </div>
-                  <div class="mdst-stepper__step" data-state="upcoming">
-                    <div class="mdst-stepper__indicator">3</div>
-                    <div class="mdst-stepper__label">Launch</div>
-                  </div>
-                </div>
+                <ol class="home-steps" id="demo-stepper">
+                  <li class="home-steps__step" data-state="completed"><span class="home-steps__dot">1</span>Account</li>
+                  <li class="home-steps__step" data-state="active"><span class="home-steps__dot">2</span>Team</li>
+                  <li class="home-steps__step" data-state="upcoming"><span class="home-steps__dot">3</span>Launch</li>
+                </ol>
                 <div class="home-row">
                   <button type="button" class="mdst-button--sm" id="demo-back">Back</button>
                   <button type="button" class="mdst-button--sm mdst-button--solid" id="demo-next">Next step</button>
@@ -1163,7 +1189,7 @@
           <div class="mdst-card">
             <div class="mdst-card__body">
               <h3>Native HTML, nothing to invent</h3>
-              <p>No bespoke component API to hallucinate. Models already write good semantic HTML, and modest-ui styles it.</p>
+              <p>No bespoke component API to hallucinate. Models already write good semantic HTML, and noll-ui styles it.</p>
             </div>
           </div>
           <div class="mdst-card">
@@ -1209,16 +1235,16 @@
             </div>
           </div>
           <div class="mdst-card__body">
-            <pre class="mdst-pre--borderless" id="ai-prompt">Use modest-ui (npm: mdst-ui) as the CSS foundation for this project.
+            <pre class="mdst-pre--borderless" id="ai-prompt">Use noll-ui (npm: mdst-ui) as the CSS foundation for this project.
 
 - Load it: &lt;link rel="stylesheet" href="<!-- CDN_URL -->"&gt;
-  or: npm install mdst-ui, then @import "mdst-ui/dist/modest-ui.css";
+  or: npm install noll-ui, then @import "mdst-ui/dist/noll-ui.css";
 - Put class="mdst-ui" on &lt;body&gt; and write semantic, native HTML first.
 - Only add .mdst-* modifier classes for variants (e.g. .mdst-button--borderless).
 - Drive runtime state with data-state; use modifier classes for variants.
 - Theme by overriding --mdst-* tokens in :root. Don't restyle components.
 - Put custom layout CSS in your own layer on top.
-- Reference: https://modest-ui.com/llms.txt</pre>
+- Reference: https://wzml.us.ci/noll-ui/llms.txt</pre>
           </div>
         </div>
       </section>
@@ -1226,7 +1252,7 @@
       <!-- ── Examples ─────────────────────────────────────────── -->
       <section class="home-section" aria-labelledby="examples-heading">
         <h2 class="home-title" id="examples-heading">Example pages</h2>
-        <p class="home-intro">Complete pages built with modest-ui and a little layout CSS.</p>
+        <p class="home-intro">Complete pages built with noll-ui and a little layout CSS.</p>
 
         <div class="home-grid">
           <a href="/examples/landing.html" class="mdst-card mdst-card--interactive home-example">
@@ -1330,10 +1356,10 @@
             </button>
           </div>
           <div class="mdst-tabs__panel" role="tabpanel" id="inst-npm" aria-labelledby="inst-npm-tab" data-state="active">
-            <pre>npm install mdst-ui</pre>
+            <pre>npm install noll-ui</pre>
             <pre>
 /* in your CSS */
-@import "mdst-ui/dist/modest-ui.css";
+@import "mdst-ui/dist/noll-ui.css";
 
 /* or in your JS bundler */
 import "mdst-ui";</pre>
@@ -1377,18 +1403,18 @@ import "mdst-ui";</pre>
               modifiers like <code>.mdst-button--borderless</code> work directly on bare elements.
             </p>
             <p>
-              <strong>Your CSS.</strong> All of modest-ui sits in the <code>mdst-ui</code> cascade layer, so anything you write outside a
+              <strong>Your CSS.</strong> All of noll-ui sits in the <code>mdst-ui</code> cascade layer, so anything you write outside a
               layer wins, whatever its specificity or load order.
             </p>
             <p>
-              <strong>Your layers.</strong> If you use cascade layers yourself, set where modest-ui sits with one line, such as
-              <code>@layer reset, mdst-ui, utilities;</code>. Declare it before modest-ui loads.
+              <strong>Your layers.</strong> If you use cascade layers yourself, set where noll-ui sits with one line, such as
+              <code>@layer reset, mdst-ui, utilities;</code>. Declare it before noll-ui loads.
             </p>
           </details>
           <details class="mdst-details mdst-details--section">
             <summary>Scoped and safe</summary>
             <p>
-              Unlike classless frameworks that style every element on the page globally, modest-ui is scoped to <code>.mdst-ui</code>.
+              Unlike classless frameworks that style every element on the page globally, noll-ui is scoped to <code>.mdst-ui</code>.
               Third-party widgets, embedded content, and anything outside the scope are unaffected. And because it all sits in a cascade
               layer, your own styles always take priority.
             </p>
@@ -1423,17 +1449,18 @@ import "mdst-ui";</pre>
           <h2 class="home-title">Open source</h2>
           <p class="home-intro">MIT licensed, so use it, fork it, or send a pull request.</p>
           <div class="home-row">
-            <a href="https://github.com/thisismodest/modest-ui" class="mdst-button mdst-button--solid">View on GitHub</a>
+            <a href="https://github.com/wzmwayne/noll-ui" class="mdst-button mdst-button--solid">View on GitHub</a>
             <a href="https://www.npmjs.com/package/mdst-ui" class="mdst-button">npm package</a>
-            <a href="https://github.com/thisismodest/modest-ui/blob/main/CONTRIBUTING.md" class="mdst-button mdst-button--borderless"
+            <a href="https://github.com/wzmwayne/noll-ui/blob/main/CONTRIBUTING.md" class="mdst-button mdst-button--borderless"
               >Contribute</a
             >
           </div>
         </div>
       </section>
 
-      <div class="mdst-toast-group" aria-live="polite">
-        <output class="mdst-toast mdst-success" data-state="hidden" id="home-toast">Copied to clipboard</output>
+      <div class="mdst-banner mdst-success mdst-banner--sm mdst-banner--fixed mdst-banner--bottom mdst-banner--end"
+        role="status" aria-live="polite" data-state="hidden" id="home-toast">
+        <div class="mdst-banner__content"><p id="home-toast-text">Copied to clipboard</p></div>
       </div>
     </div>
 
@@ -1445,9 +1472,10 @@ import "mdst-ui";</pre>
         // ── Helpers ─────────────────────────────────────────
 
         var toast = document.getElementById("home-toast");
+        var toastText = document.getElementById("home-toast-text");
         var toastTimer;
         function notify(message) {
-          toast.textContent = message;
+          toastText.textContent = message;
           toast.setAttribute("data-state", "visible");
           clearTimeout(toastTimer);
           toastTimer = setTimeout(() => {
@@ -1468,7 +1496,7 @@ import "mdst-ui";</pre>
           });
         });
 
-        // Tabs: modest-ui styles the states, this just flips data-state.
+        // Tabs: noll-ui styles the states, this just flips data-state.
         document.querySelectorAll("[data-home-tabs]").forEach((root) => {
           var tabs = root.querySelectorAll(":scope > .mdst-tabs__list > .mdst-tabs__tab");
           tabs.forEach((tab) => {
@@ -1487,7 +1515,7 @@ import "mdst-ui";</pre>
 
         var installCmd = document.getElementById("install-cmd");
         var installText = {
-          npm: "npm install mdst-ui",
+          npm: "npm install noll-ui",
           cdn: `<link rel="stylesheet" href="${CDN}" />`
         };
         document.querySelectorAll("[data-install]").forEach((btn, _, all) => {
@@ -1504,7 +1532,7 @@ import "mdst-ui";</pre>
         // area, by setting the preset's tokens on that element. The rest of
         // the site keeps its theme.
 
-        var CHIPS = ["default", "dark", "rounded", "terminal", "brutalist", "swiss", "ink", "ember", "pastel", "midnight"];
+        var CHIPS = ["default"];
         var chipBox = document.getElementById("theme-chips");
         var stage = document.getElementById("theme-stage");
         var builderTheme = document.getElementById("builder-theme");
@@ -1581,18 +1609,9 @@ import "mdst-ui";</pre>
           }, 2200);
         }
 
-        // Show or hide the password by switching the field's type when the eye
-        // toggle changes. Example code, not part of modest-ui (which is CSS only).
-        document.querySelectorAll(".mdst-password-input > input[type=checkbox]").forEach((toggle) => {
-          toggle.addEventListener("change", () => {
-            const field = toggle.parentElement.querySelector("input:not([type=checkbox])");
-            field.type = toggle.checked ? "text" : "password";
-          });
-        });
-
         // ── State demo ──────────────────────────────────────
 
-        var demoSteps = document.querySelectorAll("#demo-stepper .mdst-stepper__step");
+        var demoSteps = document.querySelectorAll("#demo-stepper .home-steps__step");
         var demoIndex = 1;
         function renderSteps() {
           demoSteps.forEach((step, i) => {
@@ -1641,7 +1660,7 @@ import "mdst-ui";</pre>
 
         // ── Page builder ────────────────────────────────────
 
-        // The layout layer: modest-ui styles the components, this arranges
+        // The layout layer: noll-ui styles the components, this arranges
         // them. It ships inside the exported page so it's yours to edit.
         var LAYOUT_CSS = [
           ".pg { container-type: inline-size; }",
@@ -1745,7 +1764,7 @@ import "mdst-ui";</pre>
               "        <button>Get started</button>",
               "      </div></div>",
               '      <div class="mdst-card"><div class="mdst-card__body">',
-              '        <h3>Pro <span class="mdst-badge mdst-badge--solid">Popular</span></h3>',
+              '        <h3>Pro <span class="mdst-tag mdst-tag--sm mdst-tag--solid">Popular</span></h3>',
               '        <p class="pg-price">£12</p>',
               '        <p class="pg-muted">For growing teams.</p>',
               '        <button class="mdst-button--solid">Upgrade</button>',
@@ -1768,7 +1787,7 @@ import "mdst-ui";</pre>
               '  <div class="pg-inner pg-center pg-quote">',
               "    <blockquote>“We replaced three UI kits with one stylesheet. Our screens finally look consistent.”</blockquote>",
               '    <div class="pg-person">',
-              '      <span class="mdst-avatar">SR</span>',
+              '      <span class="home-avatar">SR</span>',
               '      <div><strong>Sam Rivera</strong><br /><small class="pg-muted">CTO, Northwind</small></div>',
               "    </div>",
               "  </div>",
@@ -1914,9 +1933,9 @@ import "mdst-ui";</pre>
             name.className = "home-order-name";
             name.textContent = BLOCKS[key].label;
             var bar = document.createElement("div");
-            bar.className = "mdst-toolbar";
+            bar.className = "home-row";
             var group = document.createElement("div");
-            group.className = "mdst-toolbar__group mdst-toolbar__group--attached";
+            group.className = "home-row";
             bar.appendChild(group);
             group.appendChild(
               controlButton(`Move ${BLOCKS[key].label} up`, "↑", i === 0, () => {
@@ -1977,10 +1996,10 @@ import "mdst-ui";</pre>
             "    <title>My page</title>",
             `    <link rel="stylesheet" href="${stylesheet}" />`,
             "    <style>",
-            "      /* Theme: modest-ui tokens */",
+            "      /* Theme: noll-ui tokens */",
             indent(tokens, 6),
             "",
-            "      /* Layout: your layer on top of modest-ui */",
+            "      /* Layout: your layer on top of noll-ui */",
             indent(LAYOUT_CSS, 6),
             "    </style>",
             "  </head>",
@@ -1999,7 +2018,7 @@ import "mdst-ui";</pre>
         });
 
         document.getElementById("builder-open").addEventListener("click", () => {
-          var url = URL.createObjectURL(new Blob([exportHTML(`${location.origin}/dist/modest-ui.min.css`)], { type: "text/html" }));
+          var url = URL.createObjectURL(new Blob([exportHTML(`${location.origin}/dist/noll-ui.min.css`)], { type: "text/html" }));
           window.open(url, "_blank");
           setTimeout(() => {
             URL.revokeObjectURL(url);

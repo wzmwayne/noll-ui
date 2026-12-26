@@ -1,7 +1,7 @@
 # Security
 
-modest-ui is CSS, published to npm as `mdst-ui` and served from CDNs. Its own site,
-modest-ui.com, is built from this repository.
+noll-ui is CSS, published to npm as `noll-ui` and served from CDNs. Its own site,
+https://wzml.us.ci/noll-ui, is built from this repository.
 
 ## Reporting a vulnerability
 
@@ -27,7 +27,7 @@ Only the latest release gets fixes.
 - CSS in the package that loads anything from elsewhere, or that could expose
   something on the page using it.
 - A way to publish to npm, or change the site, without the maintainer.
-- Scripts on modest-ui.com.
+- Scripts on wzml.us.ci/noll-ui.
 
 ## How releases are made
 

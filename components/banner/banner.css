@@ -7,18 +7,15 @@
     align-items: center;
     gap: var(--mdst-space-sm) var(--mdst-space-md);
     padding: var(--mdst-space-md);
-    border: var(--mdst-border-width) solid var(--mdst-color-border);
+    /* A banner is a tinted block, not a framed one: a tone washes the
+       background and nothing draws an edge. The border modifiers below are
+       opt-in for cases that really want one. */
+    border: none;
     border-radius: var(--mdst-radius);
-    background: var(--mdst-color-bg);
+    background: var(--mdst-tone-fill, var(--mdst-color-surface));
     color: var(--mdst-color-fg);
     font-family: var(--mdst-font-ui);
 
-    /* The start edge: the border modifiers below set --_start, and a tone
-       (.mdst-danger and friends, or your own --mdst-tone) replaces it with a
-       3px accent edge. With no tone, --_accent is invalid and --_start
-       applies. */
-    --_start: var(--mdst-border-width) solid var(--mdst-color-border);
-    --_accent: 3px solid var(--mdst-tone);
     font-size: var(--mdst-text-sm);
     line-height: var(--mdst-line-height);
 
@@ -108,7 +105,6 @@
         .mdst-banner--border-end
       ) {
       border: none;
-      --_start: none;
     }
 
     &.mdst-banner--border-top {
@@ -120,17 +116,11 @@
     }
 
     &.mdst-banner--border-start {
-      --_start: var(--mdst-border-width) solid var(--mdst-color-border);
+      border-inline-start: var(--mdst-border-width) solid var(--mdst-color-border);
     }
 
     &.mdst-banner--border-end {
       border-inline-end: var(--mdst-border-width) solid var(--mdst-color-border);
-    }
-
-    /* Start edge: the doubled class outranks the border modifiers above */
-
-    &.mdst-banner {
-      border-inline-start: var(--_accent, var(--_start));
     }
 
     /* Position: sticky to the top/bottom edge of its scrolling section.

@@ -3,29 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login &amp; Signup | modest-ui Example</title>
+    <title>Login &amp; Signup | noll-ui Example</title>
     <meta
       name="description"
-      content="Authentication forms built with modest-ui, including login, registration, and password reset pages."
+      content="Authentication forms built with noll-ui, including login, registration, and password reset pages."
     />
-    <link rel="canonical" href="https://modest-ui.com/examples/auth.html" />
-    <meta property="og:title" content="Login & Signup | modest-ui Example" />
+    <link rel="canonical" href="https://wzml.us.ci/noll-ui/examples/auth.html" />
+    <meta property="og:title" content="Login & Signup | noll-ui Example" />
     <meta
       property="og:description"
-      content="Authentication forms built with modest-ui, including login, registration, and password reset pages."
+      content="Authentication forms built with noll-ui, including login, registration, and password reset pages."
     />
-    <meta property="og:url" content="https://modest-ui.com/examples/auth.html" />
+    <meta property="og:url" content="https://wzml.us.ci/noll-ui/examples/auth.html" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="modest-ui" />
+    <meta property="og:site_name" content="noll-ui" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Login & Signup | modest-ui Example" />
+    <meta name="twitter:title" content="Login & Signup | noll-ui Example" />
     <meta
       name="twitter:description"
-      content="Authentication forms built with modest-ui, including login, registration, and password reset pages."
+      content="Authentication forms built with noll-ui, including login, registration, and password reset pages."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" />
-    <link rel="stylesheet" href="../dist/modest-ui.css" />
+    <link rel="stylesheet" href="../dist/noll-ui.css" />
     <style>
       body {
         margin: 0;
@@ -590,15 +590,12 @@
                   <label for="login-password">Password</label>
                   <button class="form-link" type="button" data-view="forgot">Forgot password?</button>
                 </div>
-                <div class="mdst-password-input">
-                  <input
-                    type="password"
-                    autocomplete="current-password"
-                    id="login-password"
-                    placeholder="••••••••"
-                  />
-                  <input type="checkbox" aria-label="Toggle password visibility" />
-                </div>
+                <input class="mdst-input"
+                  type="password"
+                  autocomplete="current-password"
+                  id="login-password"
+                  placeholder="••••••••"
+                />
               </div>
 
               <div class="form-row" style="margin-top: var(--mdst-space-xs)">
@@ -680,15 +677,12 @@
 
               <div class="form-group">
                 <label for="signup-password">Password</label>
-                <div class="mdst-password-input">
-                  <input
-                    type="password"
-                    autocomplete="new-password"
-                    id="signup-password"
-                    placeholder="Create a strong password"
-                  />
-                  <input type="checkbox" aria-label="Toggle password visibility" />
-                </div>
+                <input class="mdst-input"
+                  type="password"
+                  autocomplete="new-password"
+                  id="signup-password"
+                  placeholder="Create a strong password"
+                />
                 <div class="password-strength">
                   <div class="password-strength-bar" id="strength-1"></div>
                   <div class="password-strength-bar" id="strength-2"></div>
@@ -741,11 +735,10 @@
             </div>
 
             <form class="auth-form" style="align-items: center">
-              <div class="mdst-otp-input otp-group">
+              <div class="otp-group">
                 <input type="text" maxlength="1" inputmode="numeric" placeholder="0" />
                 <input type="text" maxlength="1" inputmode="numeric" placeholder="0" />
                 <input type="text" maxlength="1" inputmode="numeric" placeholder="0" />
-                <span class="mdst-otp-input__separator"></span>
                 <input type="text" maxlength="1" inputmode="numeric" placeholder="0" />
                 <input type="text" maxlength="1" inputmode="numeric" placeholder="0" />
                 <input type="text" maxlength="1" inputmode="numeric" placeholder="0" />
@@ -819,29 +812,23 @@
             <form class="auth-form">
               <div class="form-group">
                 <label for="reset-password">New password</label>
-                <div class="mdst-password-input">
-                  <input
-                    type="password"
-                    autocomplete="new-password"
-                    id="reset-password"
-                    placeholder="••••••••"
-                  />
-                  <input type="checkbox" aria-label="Toggle password visibility" />
-                </div>
+                <input class="mdst-input"
+                  type="password"
+                  autocomplete="new-password"
+                  id="reset-password"
+                  placeholder="••••••••"
+                />
                 <span class="form-hint">Must be at least 8 characters</span>
               </div>
 
               <div class="form-group">
                 <label for="reset-confirm">Confirm new password</label>
-                <div class="mdst-password-input">
-                  <input
-                    type="password"
-                    autocomplete="new-password"
-                    id="reset-confirm"
-                    placeholder="••••••••"
-                  />
-                  <input type="checkbox" aria-label="Toggle password visibility" />
-                </div>
+                <input class="mdst-input"
+                  type="password"
+                  autocomplete="new-password"
+                  id="reset-confirm"
+                  placeholder="••••••••"
+                />
               </div>
 
               <button class="mdst-button--solid form-submit" type="submit" data-view="reset-success">
@@ -962,14 +949,6 @@
       document.querySelector("[data-resend]").addEventListener("click", () => alert("Code resent!"));
     </script>
     <script>
-      // Show or hide the password by switching the field's type when the eye
-      // toggle changes. Example code, not part of modest-ui (which is CSS only).
-      document.querySelectorAll(".mdst-password-input > input[type=checkbox]").forEach((toggle) => {
-        toggle.addEventListener("change", () => {
-          const field = toggle.parentElement.querySelector("input:not([type=checkbox])");
-          field.type = toggle.checked ? "text" : "password";
-        });
-      });
     </script>
   </body>
 </html>

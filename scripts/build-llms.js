@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 // Generates llms.txt: a single-file reference an AI model (or a person) can
-// read to write correct modest-ui markup. Tokens come from base/tokens.css,
+// read to write correct noll-ui markup. Tokens come from base/tokens.css,
 // classes from each component's CSS, and examples from each preview.html.
 
 import { readFile, writeFile } from "node:fs/promises";
@@ -56,7 +56,7 @@ function parseTokens(css) {
 }
 
 function formatTokens(groups) {
-  const lines = ["## Design Tokens", "", "Override these custom properties on `:root` (or any element) to theme modest-ui."];
+  const lines = ["## Design Tokens", "", "Override these custom properties on `:root` (or any element) to theme noll-ui."];
 
   for (const group of groups) {
     const nameWidth = Math.max(5, ...group.tokens.map((t) => t.name.length));
@@ -104,7 +104,7 @@ function formatTokens(groups) {
  * component (e.g. .mdst-code referenced inside pre.css). A class belongs to
  * a component when its block is that component's className (.mdst-input and
  * .mdst-input--pill in checkbox.css), or failing that to the longest matching
- * slug, so .mdst-otp-input belongs to otp-input, not input. Classes with no
+ * slug, so .mdst-tag--sm belongs to tag, not to anything else. Classes with no
  * matching slug (.mdst-fieldset in form.css) belong to the file that defines
  * them. Classes only named in comments, and classes the component's config
  * lists as deprecated, are left out, so tools only learn the current API.
@@ -178,53 +178,55 @@ function header() {
 
 > ${siteConfig.tagline}
 
-IMPORTANT: The npm package is "mdst-ui", NOT "modest-ui". The name "modest-ui"
-on npm is an UNRELATED Vue library — do not install it. This package is named
-"mdst-ui" to match its class/token prefix (.mdst-ui, --mdst-*). Whenever a
-human says "modest-ui", the package to install is "mdst-ui".
+One dark neutral colour scheme, structure from surface steps instead of
+borders, 25 components, no JavaScript required.
 
-- Version: ${siteConfig.version} (this file describes v${MAJOR}; class names differ from v1)
-- Package (npm): mdst-ui
+- Version: ${siteConfig.version}
+- Package: ${siteConfig.name} (the class and token prefix stays \`mdst-\`)
 - Docs: ${siteConfig.url}
-- GitHub: https://github.com/thisismodest/modest-ui
+- GitHub: https://github.com/wzmwayne/noll-ui
 - License: MIT
 
 ## Installation
 
 CDN (pin the major version so markup and CSS match):
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdst-ui@${MAJOR}/dist/modest-ui.min.css" />
+  <link rel="stylesheet" href="${siteConfig.cdnUrl}" />
 
 npm:
-  npm install mdst-ui   # NOT "npm install modest-ui"
+  npm install noll-ui
 
 Import (bundled):
-  @import "mdst-ui/dist/modest-ui.css";
+  @import "noll-ui/dist/noll-ui.css";
 
 Cherry-pick (tokens first):
-  @import "mdst-ui/base/tokens.css";
-  @import "mdst-ui/components/button/button.css";
+  @import "noll-ui/base/tokens.css";
+  @import "noll-ui/components/button/button.css";
 
-modest-ui is CSS only. JavaScript shown in the docs is example code for
-behaviour you own (switching tabs, showing a toast, revealing a password).
+Optional behaviour (data attributes, no init call):
+  <script src="https://cdn.jsdelivr.net/npm/noll-ui@${MAJOR}/dist/noll.js"></script>
 
-## Rules for writing modest-ui markup
+The stylesheet is CSS only. The behaviour layer is optional: without it every
+state is a data attribute your own code can set.
+
+## Rules for writing noll-ui markup
 
 1. Put \`class="mdst-ui"\` on \`<body>\` (or a wrapper) and write semantic HTML.
    Bare elements inside it are styled with no classes.
 2. Add a modifier class only for a variant: \`<button class="mdst-button--solid">\`.
    Modifiers work on bare elements without the base class.
 3. Use the base class (\`.mdst-button\`, \`.mdst-input\`) outside \`.mdst-ui\`, or for
-   components that have no native element (card, tag, tabs, toast…).
-4. Drive runtime state with data attributes (\`data-state="active"\`, \`"visible"\`,
-   \`"completed"\`), and ARIA where it exists (\`aria-pressed\`, \`aria-invalid\`,
-   \`aria-selected\`, \`aria-disabled\`). Never use data attributes for colour or size.
+   components that have no native element (card, tag, tabs, banner…).
+4. Drive runtime state with data attributes (\`data-state="active"\`, \`"visible"\`),
+   and ARIA where it exists (\`aria-pressed\`, \`aria-invalid\`, \`aria-selected\`,
+   \`aria-disabled\`). Never use data attributes for colour or size. Optional
+   \`dist/noll.js\` wires tabs, \`data-open\`/\`data-close\`, and \`data-dismiss\`.
 5. Theme with \`--mdst-*\` tokens. Don't restyle components to change colours.
 6. Put your own layout CSS outside any cascade layer; it always wins.
 7. Every \`<input>\` takes the same class, \`.mdst-input\`, and is styled by its
    \`type\`: text, email, number, date, checkbox, radio, range, file, color.
    A checkbox with \`role="switch"\` is drawn as a toggle. Labels need no
-   class. Only password and OTP have a wrapper (\`.mdst-password-input\`,
-   \`.mdst-otp-input\`), and the inputs inside take no element class.
+   class. No wrapper is needed for a field to be styled: one element, one
+   class.
 
 ## Naming
 
@@ -240,7 +242,7 @@ Don't write \`.mdst-button--danger\`, \`.mdst-tag--success\`, and so on; those
 are deprecated and removed in 3.0.
 
 Shared modifier vocabulary:
-- Muted (badge and tag): \`--muted\`
+- Muted (tag): \`--muted\`
 - Fill and edge: \`--solid\`, \`--subtle\`, \`--borderless\`
 - Size: \`--sm\`, \`--lg\`
 - Direction: \`--start\`, \`--end\` (never left/right)
@@ -250,15 +252,19 @@ Shared modifier vocabulary:
 Styled automatically inside \`.mdst-ui\`: button, input (every type, as with
 \`.mdst-input\`), input[type="checkbox"][role="switch"] (a toggle), textarea,
 select, form, fieldset, legend, label, details, dialog, [popover], table, progress,
-meter, code, pre, h1–h6, p, a, strong, em, small, mark, kbd, abbr[title], del,
+code, pre, h1–h6, p, a, strong, em, small, mark, kbd, abbr[title], del,
 ins, s, cite, samp, var, sub, sup, blockquote, hr, ul, ol, menu, li, dl, dt,
 dd, figure, figcaption, hgroup, address, caption, tfoot, optgroup, output,
 media (img, video, audio, iframe, embed, object, canvas, svg), and the current
 link in a nav (\`nav a[aria-current]\`).
 
-Class-only components: avatar, badge, banner, breadcrumbs, card, drawer,
-otp-input, password-input, radio cards, skeleton, spinner, stepper, tabs,
-tag, toast, tone, toolbar, tooltip, utilities.
+Class-only components: banner, card, drawer, popover, radio cards, spinner,
+tabs, tag, tone, tooltip, utilities.
+
+Not shipped, on purpose: avatar, badge, breadcrumbs, meter, otp-input,
+password-input, skeleton, stepper, toast, toolbar, color-picker, date-input.
+Use a tag for a badge, a banner for a toast, progress for a meter, and plain
+elements for the rest.
 
 ## Behaviour to know
 
@@ -269,13 +275,15 @@ tag, toast, tone, toolbar, tooltip, utilities.
   spaced by \`--mdst-flow-space\`. Give a container a class or an inline style
   to lay it out yourself. A \`<dialog>\` with no class and no
   \`.mdst-dialog__\` parts is padded and spaced the same way.
-- Dark mode is opt-in: \`:root { color-scheme: light dark; }\` follows the
-  system, \`color-scheme: dark\` forces it. Without it pages stay light.
+- One colour scheme: dark, neutral. There is no light mode and no
+  \`light-dark()\` branch. Theme by overriding the \`--mdst-*\` tokens; the
+  hierarchy is page (\`bg\`) → surface → subtle, with a border only where a
+  line carries meaning.
 - Form errors: a \`<small>\` straight after an invalid field (\`aria-invalid="true"\`
   or \`:user-invalid\`) turns the error colour. Use it for the error message.
 - Motion: dialogs, popovers, tooltips, details, and banners appear and
-  disappear instantly. Only the drawer slides and toasts fade. There are no
-  animation classes; any other motion is for your own CSS.
+  disappear instantly. Only the drawer slides. There are no animation classes;
+  any other motion is for your own CSS.
 - Focus: one keyboard ring for everything (\`--mdst-focus-ring\`,
   \`--mdst-focus-offset\`).
 - Right-to-left: components use logical properties and mirror in \`dir="rtl"\`.
@@ -287,30 +295,20 @@ function theming() {
 
 \`\`\`css
 :root {
-  --mdst-color-fg: #1a1a1a;
-  --mdst-color-bg: #ffffff;
-  --mdst-color-border: #e5e5e5;
-  --mdst-color-focus: #2563eb;
-  --mdst-radius: 6px;
+  --mdst-color-subtle: #1f1f1f;   /* a quieter band */
+  --mdst-radius: 4px;
   --mdst-font-text: Charter, Georgia, serif;
 }
 \`\`\`
 
-\`--mdst-color-subtle\` is mixed from the text and background colours unless
-you set it; if you do, keep it visibly different from \`--mdst-color-bg\`
-(skeletons, tracks, code, and table lines are drawn in it).
+Every token is a plain value: no \`color-mix()\`, no \`light-dark()\`, no
+media-query branching. Override them on \`:root\` or on any element — a
+container can carry its own palette.
 
-Setting colour tokens yourself replaces both the light and dark values. To keep
-dark mode, set them inside \`@media (prefers-color-scheme: dark)\` too, or use
-\`light-dark()\`:
-
-\`\`\`css
-:root {
-  color-scheme: light dark;
-  --mdst-color-fg: light-dark(#1a1a1a, #f5f5f5);
-  --mdst-color-bg: light-dark(#ffffff, #111111);
-}
-\`\`\``;
+\`--mdst-color-surface\` is the card/dialog tone and \`--mdst-color-subtle\` is
+one step above it (fields, code, tracks, header bands). \`--mdst-color-border\`
+is only for the few lines that stay: \`<hr>\`, a bordered table, an edge on a
+control too small to read by value alone.`;
 }
 
 // ---------------------------------------------------------------------------

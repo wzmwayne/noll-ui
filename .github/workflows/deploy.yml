@@ -32,6 +32,10 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # GitHub Pages project site: https://<user>.github.io/noll-ui/
+          # Set to "" if you move to a custom domain (and add a CNAME file).
+          SITE_BASE: /noll-ui
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1

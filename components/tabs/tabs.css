@@ -16,7 +16,6 @@
       &::-webkit-scrollbar {
         display: none;
       }
-      border-bottom: var(--mdst-border-width) solid var(--mdst-color-border);
       margin: 0;
       padding: 0;
       list-style: none;
@@ -36,11 +35,11 @@
       font-size: inherit;
       line-height: var(--mdst-line-height);
       color: var(--mdst-color-muted);
-      border-bottom: 2px solid transparent;
-      margin-bottom: calc(-1 * var(--mdst-border-width));
+      /* The selected tab is a filled chip, so no underline is drawn. */
+      background: transparent;
+      border-radius: var(--mdst-radius);
       transition:
         color var(--mdst-transition),
-        border-color var(--mdst-transition),
         background-color var(--mdst-transition);
 
       &:hover {
@@ -55,12 +54,12 @@
       &[data-state="active"] {
         color: var(--mdst-color-fg);
         font-weight: 600;
-        border-bottom-color: var(--mdst-color-fg);
+        background: var(--mdst-color-subtle);
       }
 
       &[data-state="inactive"] {
         color: var(--mdst-color-muted);
-        border-bottom-color: transparent;
+        background: transparent;
       }
 
       &[data-disabled],
@@ -92,13 +91,10 @@
 
     &.mdst-tabs--pills {
       & .mdst-tabs__list {
-        border-bottom: none;
         gap: var(--mdst-space-xs);
       }
 
       & .mdst-tabs__tab {
-        border-bottom: none;
-        margin-bottom: 0;
         border-radius: var(--mdst-radius);
         padding: var(--mdst-space-xs) var(--mdst-space-md);
 
@@ -121,21 +117,14 @@
 
       & .mdst-tabs__list {
         flex-direction: column;
-        border-bottom: none;
-        border-inline-end: var(--mdst-border-width) solid var(--mdst-color-border);
         min-width: 10rem;
       }
 
       & .mdst-tabs__tab {
-        border-bottom: none;
-        margin-bottom: 0;
-        border-inline-end: 2px solid transparent;
-        margin-inline-end: calc(-1 * var(--mdst-border-width));
         text-align: start;
 
         &[data-state="active"] {
-          border-inline-end-color: var(--mdst-color-fg);
-          border-bottom-color: transparent;
+          background: var(--mdst-color-subtle);
         }
       }
 

@@ -7,9 +7,9 @@
   :where(.mdst-ui) :where([popover]),
   .mdst-popover {
     padding: var(--mdst-space-md);
-    border: var(--mdst-border-width) solid var(--mdst-color-border);
+    border: none;
     border-radius: var(--mdst-radius);
-    background: var(--mdst-color-bg);
+    background: var(--mdst-color-surface);
     color: var(--mdst-color-fg);
     box-shadow: var(--mdst-shadow-sm);
 

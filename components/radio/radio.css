@@ -8,8 +8,10 @@
     flex-shrink: 0;
     width: calc(0.875rem + 2 * var(--mdst-border-width));
     height: calc(0.875rem + 2 * var(--mdst-border-width));
-    background: var(--mdst-color-bg);
-    border: var(--mdst-border-width) solid var(--mdst-color-border);
+    /* Empty is a surface step; checked fills the centre. The 1px edge is the
+       same small-control exception as the checkbox. */
+    background: var(--mdst-color-subtle);
+    border: var(--mdst-border-width) solid var(--mdst-color-muted);
     /* Border included in the size, so a user's border-box reset changes nothing */
     box-sizing: border-box;
     /* --mdst-border-width is in em, so match the surrounding text */
@@ -23,7 +25,7 @@
   .mdst-input:where([type="radio"]:checked)::after {
     content: "";
     position: absolute;
-    inset: 3px;
+    inset: 25%;
     background: var(--mdst-color-fg);
     border-radius: 50%;
   }
@@ -76,7 +78,7 @@
 
   .mdst-radio-card {
     display: block;
-    border: var(--mdst-border-width) solid var(--mdst-color-border);
+    background: var(--mdst-color-surface);
     padding: var(--mdst-space-md);
     cursor: pointer;
     text-align: center;
@@ -96,7 +98,7 @@
     }
 
     &:has(input[type="radio"]:checked) {
-      border-color: var(--mdst-color-fg);
+      background: var(--mdst-color-subtle);
       outline: calc(var(--mdst-border-width) * 2) solid var(--mdst-color-fg);
       outline-offset: calc(-1 * var(--mdst-border-width));
     }

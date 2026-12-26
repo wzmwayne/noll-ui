@@ -1,29 +1,38 @@
 /* Layer order: base (tokens, reset) below components. Any CSS outside
-   a layer, such as your own, always wins over modest-ui. */
+   a layer, such as your own, always wins over noll-ui. */
 @layer mdst-ui.base, mdst-ui.components;
 
 @layer mdst-ui.base {
+  /* One colour scheme: dark, neutral, low-chroma. There is no light mode and
+     no light-dark() branch, so every value is a plain colour every browser
+     understands. To retheme, override the tokens below. */
   :root {
-    /* Colors */
-    --mdst-color-fg: #000;
-    --mdst-color-bg: #fff;
-    --mdst-color-border: #000;
-    --mdst-color-muted: #666;
-    /* Subtle (light fills: skeletons, tracks, code, table lines) is mixed
-       from the text and background colours, so a theme that only sets
-       those two still gets a subtle shade that shows. If you set it
-       yourself, keep it visibly different from the background. */
-    --mdst-color-subtle: color-mix(in srgb, var(--mdst-color-fg) 4%, var(--mdst-color-bg));
-    --mdst-color-focus: #000;
-    --mdst-color-danger: #dc2626;
-    --mdst-color-warning: #9d6e00;
-    --mdst-color-success: #15803d;
+    color-scheme: dark;
+
+    /* Colours: one neutral ramp, near-black to off-white. Hierarchy comes
+       from these steps, never from a line: page (bg), a surface above it
+       (cards, dialogs, popovers, drawers), and subtle above that (fields,
+       code, tracks, anything that sits inside a surface). */
+    --mdst-color-fg: #e6e6e6;
+    --mdst-color-bg: #0e0e0e;
+    --mdst-color-surface: #181818;
+    --mdst-color-subtle: #232323;
+    /* A hairline, kept dim. Only the few lines that are still the point draw
+       it: <hr>, a bordered table, a toolbar separator, a focus edge. */
+    --mdst-color-border: #2f2f2f;
+    --mdst-color-muted: #8c8c8c;
+    --mdst-color-focus: #e6e6e6;
+    /* Status tones: desaturated so they sit inside a neutral interface */
+    --mdst-color-danger: #cf6b6b;
+    --mdst-color-warning: #c9a34a;
+    --mdst-color-success: #6fbf8f;
     /* --mdst-color-info is optional: .mdst-info uses the text colour unless
-       you set it, e.g. --mdst-color-info: #2563eb; */
+       you set it, e.g. --mdst-color-info: #7aa2d6; */
 
     /* Typography */
-    --mdst-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --mdst-font-mono: ui-monospace, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+    --mdst-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    --mdst-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", "Noto Sans Mono", monospace;
     --mdst-line-height: 1.5;
 
     /* Semantic font roles — text is the reading face (prose inherits it from
@@ -63,31 +72,31 @@
     --mdst-flow-space: 1em;
 
     /* Focus: one keyboard focus ring for every component (:focus-visible).
-       By default it's 2px solid in --mdst-color-focus, drawn flush against
-       the component's edge (--mdst-focus-offset). Set --mdst-focus-ring
-       to replace it everywhere, e.g. 3px dashed hotpink, or none if you draw
-       your own:
+       Drawn flush against the component's edge (--mdst-focus-offset). Set
+       --mdst-focus-ring to replace it everywhere, e.g. 3px dashed hotpink:
          --mdst-focus-ring: 2px solid var(--mdst-color-focus); */
     --mdst-focus-offset: 0px;
 
-    /* Border */
+    /* Border: square corners, hairline width. Components that draw an edge
+       use --mdst-color-border, which is deliberately quiet. */
     --mdst-radius: 0;
     --mdst-border-width: 0.0625em;
 
     /* Transitions: fast for small state changes, slow for things that
        enter and leave (drawer, banner, toast) */
     --mdst-transition-fast: 50ms ease-out;
-    --mdst-transition: 100ms ease-out;
-    --mdst-transition-slow: 200ms ease-out;
+    --mdst-transition: 80ms ease-out;
+    --mdst-transition-slow: 160ms ease-out;
 
-    /* Depth */
-    --mdst-shadow-sm: 0 0.125rem 0.375rem rgb(0 0 0 / 0.15);
-    --mdst-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 0.2);
-    --mdst-backdrop: rgb(0 0 0 / 0.4);
+    /* Depth: on a dark page shadows barely read, so overlays rely on a
+       surface step and the backdrop instead. */
+    --mdst-shadow-sm: 0 0.125rem 0.375rem rgb(0 0 0 / 0.5);
+    --mdst-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 0.55);
+    --mdst-backdrop: rgb(0 0 0 / 0.6);
     --mdst-z-overlay: 1000;
 
     /* State */
-    --mdst-disabled-opacity: 0.5;
+    --mdst-disabled-opacity: 0.45;
   }
 
   /* Reduced motion: transitions finish instantly. Spinners and skeletons
@@ -97,32 +106,6 @@
       --mdst-transition-fast: 0s;
       --mdst-transition: 0s;
       --mdst-transition-slow: 0s;
-    }
-  }
-
-  /* Dark mode is opt-in, using the standard color-scheme property:
-
-       :root { color-scheme: light dark; }   follow the visitor's system
-       :root { color-scheme: dark; }         always dark
-
-     Without it, pages stay light everywhere. Browsers without light-dark()
-     stay light. Setting the colour tokens yourself replaces both values. */
-
-  @supports (color: light-dark(#000, #fff)) {
-    :root {
-      --mdst-color-fg: light-dark(#000, #fff);
-      --mdst-color-bg: light-dark(#fff, #1a1a1a);
-      --mdst-color-border: light-dark(#000, #fff);
-      --mdst-color-muted: light-dark(#666, #999);
-      /* #f5f5f5 and #2a2a2a with the default colours */
-      --mdst-color-subtle: light-dark(
-        color-mix(in srgb, var(--mdst-color-fg) 4%, var(--mdst-color-bg)),
-        color-mix(in srgb, var(--mdst-color-fg) 7%, var(--mdst-color-bg))
-      );
-      --mdst-color-focus: light-dark(#000, #fff);
-      --mdst-color-danger: light-dark(#dc2626, #f87171);
-      --mdst-color-warning: light-dark(#9d6e00, #db9705);
-      --mdst-color-success: light-dark(#15803d, #4ade80);
     }
   }
 }

@@ -48,7 +48,7 @@
   }
 
   /* One keyboard focus ring for everything inside .mdst-ui and every
-     modest-ui component. Components only override the offset where they
+     noll-ui component. Components only override the offset where they
      need to (fields draw it flush, tabs draw it inside). */
   :where(.mdst-ui) :focus-visible,
   :where([class*="mdst-"]):focus-visible {
@@ -66,7 +66,7 @@
   /* Small icon buttons keep their look but get at least a 24px tap area,
      from an invisible box centred on the button. Centring is the same in
      either text direction, so physical top/left are fine here. */
-  :where(.mdst-banner__close, .mdst-toast__close, .mdst-tag__dismiss, .mdst-dialog__close, .mdst-drawer__close) {
+  :where(.mdst-banner__close, .mdst-tag__dismiss, .mdst-dialog__close, .mdst-drawer__close) {
     position: relative;
 
     &::after {

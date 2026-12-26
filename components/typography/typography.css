@@ -11,7 +11,7 @@
     line-height: var(--mdst-line-height);
     color: var(--mdst-color-fg);
     background-color: var(--mdst-color-bg);
-    /* Native controls modest-ui doesn't draw itself pick up the text colour */
+    /* Native controls noll-ui doesn't draw itself pick up the text colour */
     accent-color: var(--mdst-color-fg);
   }
 
@@ -162,7 +162,6 @@
     font-family: var(--mdst-font-mono);
     font-size: 0.875em;
     padding: 0.125em 0.375em;
-    border: var(--mdst-border-width) solid var(--mdst-color-border);
     border-radius: var(--mdst-radius);
     background: var(--mdst-color-subtle);
     white-space: nowrap;
@@ -252,8 +251,10 @@
   :where(.mdst-ui) blockquote,
   .mdst-blockquote {
     margin-inline: 0;
-    padding-inline-start: var(--mdst-space-md);
-    border-inline-start: var(--mdst-space-1) solid var(--mdst-color-border);
+    /* Quoted by a tonal block rather than a rule down the side. */
+    padding-inline: var(--mdst-space-md);
+    padding-block: var(--mdst-space-sm);
+    background: var(--mdst-color-subtle);
     font-style: italic;
     color: var(--mdst-color-muted);
   }

@@ -14,20 +14,21 @@
     flex-shrink: 0;
     width: calc(0.875rem + 2 * var(--mdst-border-width));
     height: calc(0.875rem + 2 * var(--mdst-border-width));
-    background: var(--mdst-color-bg);
-    border: var(--mdst-border-width) solid var(--mdst-color-border);
+    /* Empty is a surface step, checked is the text colour. The 1px edge is
+       the one thing a small control can't do without: at this size a fill
+       step alone doesn't read, and WCAG wants 3:1 for a control's boundary. */
+    background: var(--mdst-color-subtle);
+    border: var(--mdst-border-width) solid var(--mdst-color-muted);
     border-radius: 0;
     cursor: pointer;
     position: relative;
-    transition: border-color var(--mdst-transition);
+    transition: background var(--mdst-transition);
   }
 
-  :where(.mdst-ui) input:where([type="checkbox"]:not([role="switch"]):checked)::after,
-  .mdst-input:where([type="checkbox"]:not([role="switch"]):checked)::after {
-    content: "";
-    position: absolute;
-    inset: 2px;
+  :where(.mdst-ui) input:where([type="checkbox"]:not([role="switch"]):checked),
+  .mdst-input:where([type="checkbox"]:not([role="switch"]):checked) {
     background: var(--mdst-color-fg);
+    border-color: var(--mdst-color-fg);
   }
 
   :where(.mdst-ui) input:where([type="checkbox"]:disabled),
@@ -76,8 +77,8 @@
     flex-shrink: 0;
     width: calc(2.125rem + 2 * var(--mdst-border-width));
     height: calc(1.125rem + 2 * var(--mdst-border-width));
-    background: var(--mdst-color-subtle);
-    border: var(--mdst-border-width) solid var(--mdst-color-border);
+      background: var(--mdst-color-subtle);
+    border: var(--mdst-border-width) solid transparent;
     border-radius: 0;
     cursor: pointer;
     position: relative;
@@ -108,11 +109,10 @@
 
     &:checked {
       background: var(--mdst-color-fg);
-      border-color: var(--mdst-color-fg);
 
       &::before {
         transform: translateY(-50%) translateX(calc(1rem * var(--_dir)));
-        background: var(--mdst-color-bg);
+        background: var(--mdst-color-surface);
       }
     }
 

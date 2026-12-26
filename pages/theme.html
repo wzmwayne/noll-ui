@@ -314,10 +314,7 @@
         </div>
         <div class="preview-row">
           <input type="text" class="mdst-input" placeholder="Text input" style="max-width: 200px" />
-          <div class="mdst-password-input" style="max-width: 200px">
-            <input type="password" autocomplete="current-password" class="mdst-input" placeholder="Password" />
-            <input type="checkbox" name="password-toggle" aria-label="Toggle password visibility" />
-          </div>
+          <input type="password" autocomplete="current-password" class="mdst-input" placeholder="Password" />
           <select class="mdst-dropdown" style="max-width: 150px">
             <option value="">Dropdown</option>
             <option value="1">Option 1</option>
@@ -390,22 +387,13 @@
         </div>
         <h3 style="margin-top: var(--mdst-space-md); margin-bottom: var(--mdst-space-sm)">States</h3>
         <div class="preview-row">
-          <div class="mdst-otp-input mdst-danger">
-            <input type="text" maxlength="1" value="1" readonly />
-            <input type="text" maxlength="1" value="2" readonly />
-            <input type="text" maxlength="1" value="3" readonly />
-            <input type="text" maxlength="1" value="4" readonly />
-          </div>
-          <span style="font-size: var(--mdst-text-sm); color: var(--mdst-color-danger)">Error state</span>
+          <input type="text" class="mdst-input" style="max-width: 200px" aria-invalid="true" value="Not a valid value" />
+          <span style="font-size: var(--mdst-text-sm); color: var(--mdst-color-danger)">Invalid field</span>
         </div>
         <div class="preview-row">
-          <div class="mdst-otp-input mdst-success">
-            <input type="text" maxlength="1" value="1" readonly />
-            <input type="text" maxlength="1" value="2" readonly />
-            <input type="text" maxlength="1" value="3" readonly />
-            <input type="text" maxlength="1" value="4" readonly />
-          </div>
-          <span style="font-size: var(--mdst-text-sm); color: var(--mdst-color-success)">Success state</span>
+          <span class="mdst-tag mdst-danger">Danger</span>
+          <span class="mdst-tag mdst-success">Success</span>
+          <span class="mdst-tag mdst-warning">Warning</span>
         </div>
       </div>
     </details>
@@ -755,14 +743,6 @@
         syncHeaderSwitcher();
       });
 
-      // Show or hide the password by switching the field's type when the eye
-      // toggle changes. Example code, not part of modest-ui (which is CSS only).
-      document.querySelectorAll(".mdst-password-input > input[type=checkbox]").forEach((toggle) => {
-        toggle.addEventListener("change", () => {
-          const field = toggle.parentElement.querySelector("input:not([type=checkbox])");
-          field.type = toggle.checked ? "text" : "password";
-        });
-      });
 
       // Copy button
       document.getElementById("copy-btn").addEventListener("click", async () => {

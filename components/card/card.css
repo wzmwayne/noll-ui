@@ -2,19 +2,19 @@
   /* Card */
 
   .mdst-card {
-    border: var(--mdst-border-width) solid var(--mdst-color-border);
+    /* No outline: a card is a surface step above the page, with hairlines
+       only where they separate parts of the same card. */
     border-radius: var(--mdst-radius);
-    background: var(--mdst-color-bg);
+    background: var(--mdst-color-surface);
 
     & .mdst-card__header {
       padding: var(--mdst-space-md);
-      border-bottom: var(--mdst-border-width) solid var(--mdst-color-border);
       font-weight: 600;
-
-      /* Borderless header — removes the bottom border from the header */
-      &.mdst-card__header--borderless {
-        border-bottom: none;
-      }
+      /* With no rule under it, a header needs a value of its own or it reads
+         as the first line of the body. One step lighter than the card does
+         the job the divider used to. The --borderless modifiers stay for
+         markup compatibility. */
+      background: var(--mdst-color-subtle);
     }
 
     & .mdst-card__body {
@@ -24,12 +24,7 @@
     & .mdst-card__footer {
       margin-top: auto;
       padding: var(--mdst-space-md);
-      border-top: var(--mdst-border-width) solid var(--mdst-color-border);
-
-      /* Borderless footer — removes the top border from the footer */
-      &.mdst-card__footer--borderless {
-        border-top: none;
-      }
+      background: var(--mdst-color-subtle);
     }
 
     /* Variants */
@@ -42,12 +37,12 @@
 
     &.mdst-card--interactive {
       transition:
-        box-shadow var(--mdst-transition),
-        border-color var(--mdst-transition);
+        background var(--mdst-transition),
+        box-shadow var(--mdst-transition);
       cursor: pointer;
 
       &:hover {
-        border-color: var(--mdst-color-fg);
+        background: var(--mdst-color-subtle);
         box-shadow: var(--mdst-shadow);
       }
     }

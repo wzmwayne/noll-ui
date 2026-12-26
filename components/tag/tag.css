@@ -8,18 +8,14 @@
     padding: 0.25em 0.5em;
     font-size: var(--mdst-text-sm);
     line-height: 1;
-    border: var(--mdst-border-width) solid var(--mdst-tone, var(--mdst-color-border));
+    /* A tag is a tinted chip, not an outlined one: a tone colours the text and
+       washes the background, and the background alone carries the shape. */
+    border: var(--mdst-border-width) solid transparent;
     border-radius: var(--mdst-radius);
-    background: var(--mdst-color-bg);
+    background: var(--mdst-tone-fill, var(--mdst-color-bg));
     color: var(--mdst-tone, var(--mdst-color-fg));
     white-space: nowrap;
     vertical-align: middle;
-
-    /* Tone (.mdst-danger and friends, or your own --mdst-tone) colours the
-       text and border, and each variant below. Subtle tints the background
-       with 10% of the tone; with no tone, --_tone-subtle is invalid and
-       falls back to --mdst-color-subtle. */
-    --_tone-subtle: color-mix(in srgb, var(--mdst-tone) 10%, transparent);
 
     /* Variants */
 
@@ -29,8 +25,7 @@
     }
 
     &.mdst-tag--subtle {
-      background: var(--_tone-subtle, var(--mdst-color-subtle));
-      border-color: transparent;
+      background: var(--mdst-tone-fill, var(--mdst-color-subtle));
     }
 
     &.mdst-tag--borderless {
@@ -42,7 +37,7 @@
 
     &.mdst-tag--muted {
       --mdst-tone: var(--mdst-color-muted);
-      --_tone-subtle: var(--mdst-color-subtle);
+      --mdst-tone-fill: var(--mdst-color-subtle);
     }
 
     /* Sizes */

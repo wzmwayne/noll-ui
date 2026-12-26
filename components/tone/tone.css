@@ -7,6 +7,15 @@
   inherits: false;
 }
 
+/* The wash a tone paints behind itself (tags, badges, banners). Twice over a
+   fixed dark surface, so it is a plain colour rather than color-mix() and
+   works in every browser the rest of the library does. A tone you write
+   yourself sets both --mdst-tone and --mdst-tone-fill. */
+@property --mdst-tone-fill {
+  syntax: "*";
+  inherits: false;
+}
+
 @layer mdst-ui.components {
   /* Tone
      One class sets the status colour on any component that has one: button,
@@ -18,17 +27,21 @@
 
   .mdst-danger {
     --mdst-tone: var(--mdst-color-danger);
+    --mdst-tone-fill: #2a1516;
   }
 
   .mdst-success {
     --mdst-tone: var(--mdst-color-success);
+    --mdst-tone-fill: #12261a;
   }
 
   .mdst-warning {
     --mdst-tone: var(--mdst-color-warning);
+    --mdst-tone-fill: #2a2210;
   }
 
   .mdst-info {
     --mdst-tone: var(--mdst-color-info, var(--mdst-color-fg));
+    --mdst-tone-fill: #1c1c1c;
   }
 }

@@ -29,10 +29,15 @@
     font-size: inherit;
     line-height: var(--mdst-line-height);
     color: var(--mdst-color-fg);
-    background-color: var(--mdst-color-bg);
-    border: var(--mdst-border-width) solid var(--mdst-color-border);
+    /* No edge: the field is one step lighter than whatever it sits on, so it
+       reads by value alone. The border stays in the box model, transparent,
+       so focus and an error can light it up without shifting the layout. */
+    background-color: var(--mdst-color-subtle);
+    border: var(--mdst-border-width) solid transparent;
     border-radius: var(--mdst-radius);
-    transition: border-color var(--mdst-transition);
+    transition:
+      background-color var(--mdst-transition),
+      border-color var(--mdst-transition);
   }
 
   :where(.mdst-ui)

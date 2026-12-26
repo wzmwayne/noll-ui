@@ -11,11 +11,11 @@ import { gzipSync } from "node:zlib";
 const BUDGET_KB = 12;
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const css = await readFile(join(ROOT, "dist", "modest-ui.min.css"));
+const css = await readFile(join(ROOT, "dist", "noll-ui.min.css"));
 const gzipped = gzipSync(css).length;
 const kb = (bytes) => `${(bytes / 1024).toFixed(1)} kB`;
 
-console.log(`dist/modest-ui.min.css: ${kb(css.length)} minified, ${kb(gzipped)} gzipped (budget ${BUDGET_KB} kB gzipped)`);
+console.log(`dist/noll-ui.min.css: ${kb(css.length)} minified, ${kb(gzipped)} gzipped (budget ${BUDGET_KB} kB gzipped)`);
 
 if (gzipped > BUDGET_KB * 1024) {
   console.error(`Over budget by ${kb(gzipped - BUDGET_KB * 1024)}. Trim the CSS, or raise BUDGET_KB in scripts/check-size.js if the growth is worth it.`);

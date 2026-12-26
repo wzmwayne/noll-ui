@@ -4,9 +4,11 @@
   :where(.mdst-ui) details,
   .mdst-details {
     position: relative;
-    border: var(--mdst-border-width) solid var(--mdst-color-border);
+    /* No box: a disclosure is a heading until it is open, and the divider
+       between summary and content is all the structure it needs. */
+    border: none;
     border-radius: var(--mdst-radius);
-    background: var(--mdst-color-bg);
+    background: transparent;
   }
 
   :where(.mdst-ui) details > summary,
@@ -73,7 +75,6 @@
   :where(.mdst-ui) details:where([open])::details-content,
   .mdst-details[open]::details-content {
     padding: var(--mdst-space-md);
-    border-top: var(--mdst-border-width) solid var(--mdst-color-border);
   }
 
   /* Variants */
@@ -85,7 +86,6 @@
 
   :where(.mdst-ui) details.mdst-details--borderless:where([open])::details-content,
   .mdst-details.mdst-details--borderless[open]::details-content {
-    border-top: none;
     padding-inline-start: calc(1em + var(--mdst-space-sm));
   }
 
@@ -113,7 +113,6 @@
     padding: var(--mdst-space-sm) 0;
     font-size: var(--mdst-text-lg);
     font-weight: 600;
-    border-bottom: var(--mdst-border-width) solid var(--mdst-color-border);
   }
 
   :where(.mdst-ui) details.mdst-details--section > summary::before,
@@ -126,14 +125,12 @@
 
   :where(.mdst-ui) details.mdst-details--section:where([open]) > summary,
   .mdst-details.mdst-details--section[open] > summary {
-    border-bottom-color: transparent;
+    color: var(--mdst-color-fg);
   }
 
   :where(.mdst-ui) details.mdst-details--section:where([open])::details-content,
   .mdst-details.mdst-details--section[open]::details-content {
     padding: var(--mdst-space-sm) 0 var(--mdst-space-md);
-    border-top: none;
-    border-bottom: var(--mdst-border-width) solid var(--mdst-color-border);
   }
 
   /* Windows High Contrast (forced colours) removes fills, so the parts that

@@ -252,7 +252,7 @@
         </tbody>
       </table>
       <p class="footnote">
-        Any border class removes the other edges. A tone's accent edge (<code class="mdst-code">.mdst-success</code>, <code class="mdst-code">.mdst-danger</code>, and so on) is always kept.
+        Any border class removes the other edges. Colours come from the tone classes (<code class="mdst-code">.mdst-success</code>, <code class="mdst-code">.mdst-danger</code>, and so on), which tint the background rather than adding an edge.
       </p>
     </div>
 
@@ -346,7 +346,7 @@
       <p style="font-size: var(--mdst-text-xs); color: var(--mdst-color-muted); margin-bottom: var(--mdst-space-md)">
         A fixed corner cookie banner (<code class="mdst-code">--fixed --bottom --end --sm</code>) wired to Google Analytics
         <a href="https://developers.google.com/tag-platform/security/guides/consent" target="_blank" rel="noopener">Consent Mode</a>. The
-        JavaScript below is <strong>not</strong> part of modest-ui &mdash; it&rsquo;s an example of the logic you&rsquo;d add where you use
+        JavaScript below is <strong>not</strong> part of noll-ui &mdash; it&rsquo;s an example of the logic you&rsquo;d add where you use
         the banner. The CSS only responds to <code class="mdst-code">data-state</code>. This demo doesn&rsquo;t load Google Analytics; the
         calls it would send are logged below instead.
       </p>
@@ -488,7 +488,7 @@
     </section>
 
     <script>
-      // Interactive demo — NOT part of modest-ui
+      // Interactive demo — NOT part of noll-ui
       const demoLog = document.querySelector("#demo-cookie-log");
 
       // Stand-in for gtag.js: queue calls on dataLayer as the real snippet does,

@@ -3,7 +3,7 @@
 
   .mdst-tooltip {
     padding: var(--mdst-space-xs) var(--mdst-space-sm);
-    border: var(--mdst-border-width) solid var(--mdst-color-border);
+    border: none;
     border-radius: var(--mdst-radius);
     background: var(--mdst-color-fg);
     color: var(--mdst-color-bg);

@@ -1,14 +1,14 @@
 {
-  "name": "mdst-ui",
-  "version": "2.1.1",
-  "description": "Minimal, themeable CSS component library (modest-ui). Classless defaults plus an opt-in class API, scoped to .mdst-ui.",
-  "author": "Marcus Michaels",
+  "name": "noll-ui",
+  "version": "3.0.0",
+  "description": "A dark, borderless, small CSS component library. Classless defaults plus a class API on any element, one neutral colour scheme.",
+  "author": "Marcus Michaels (noll-ui), wayne (noll-ui fork)",
   "license": "MIT",
   "type": "module",
   "main": "index.css",
   "style": "index.css",
-  "unpkg": "dist/modest-ui.min.css",
-  "jsdelivr": "dist/modest-ui.min.css",
+  "unpkg": "dist/noll-ui.min.css",
+  "jsdelivr": "dist/noll-ui.min.css",
   "sideEffects": [
     "*.css"
   ],
@@ -18,22 +18,24 @@
     "./dist/*": "./dist/*",
     "./base/*": "./base/*",
     "./components/*": "./components/*",
+    "./js/*": "./js/*",
     "./package.json": "./package.json"
   },
   "files": [
     "base/tokens.css",
     "base/reset.css",
     "components/**/*.css",
+    "js",
     "index.css",
     "dist"
   ],
-  "homepage": "https://modest-ui.com",
+  "homepage": "https://wzml.us.ci/noll-ui/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/thisismodest/modest-ui.git"
+    "url": "git+https://github.com/wzmwayne/noll-ui.git"
   },
   "bugs": {
-    "url": "https://github.com/thisismodest/modest-ui/issues"
+    "url": "https://github.com/wzmwayne/noll-ui/issues"
   },
   "scripts": {
     "dev": "npm run build && python3 -m http.server 8000 -d site",
@@ -47,7 +49,7 @@
     "ui",
     "minimal",
     "modest",
-    "modest-ui",
+    "noll-ui",
     "mdst",
     "mdst-ui",
     "classless",
