@@ -32,7 +32,7 @@
     line-height: var(--mdst-line-height);
     text-decoration: none;
     color: var(--mdst-button-fg, var(--mdst-tone, var(--mdst-button-tone, var(--mdst-color-fg))));
-    background: var(--mdst-button-bg, var(--mdst-color-subtle));
+    background: var(--mdst-button-bg, var(--mdst-color-control, var(--mdst-color-subtle)));
     /* Square, unfilled by default: a button is a fill, not an outline. A tone
        still colours the label; only a variant draws an edge. */
     border: var(--mdst-border-width) solid var(--mdst-button-border, transparent);

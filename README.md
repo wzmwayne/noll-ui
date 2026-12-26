@@ -46,6 +46,7 @@ One neutral ramp does the work that borders used to do:
 | `--mdst-color-bg` | `#0e0e0e` | Page |
 | `--mdst-color-surface` | `#181818` | Cards, dialogs, popovers, drawers |
 | `--mdst-color-subtle` | `#232323` | Fields, code, tracks, tab and table-header bands |
+| `--mdst-color-control` | `#2b2b2b` | Buttons: a step above subtle so they read on a card too |
 | `--mdst-color-border` | `#2f2f2f` | The few lines that stay: `<hr>`, a bordered table |
 | `--mdst-color-fg` | `#e6e6e6` | Text |
 | `--mdst-color-muted` | `#8c8c8c` | Secondary text, small-control edges |

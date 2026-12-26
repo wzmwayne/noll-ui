@@ -17,6 +17,9 @@
     --mdst-color-bg: #0e0e0e;
     --mdst-color-surface: #181818;
     --mdst-color-subtle: #232323;
+    /* Controls (buttons) sit a step above subtle, so a button reads on the
+       page and on a card alike — a value difference, not an outline. */
+    --mdst-color-control: #2b2b2b;
     /* A hairline, kept dim. Only the few lines that are still the point draw
        it: <hr>, a bordered table, a toolbar separator, a focus edge. */
     --mdst-color-border: #2f2f2f;
