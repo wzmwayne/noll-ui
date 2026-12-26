@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layout</title>
+    <link rel="stylesheet" href="../../base/tokens.css" />
+    <link rel="stylesheet" href="../../base/reset.css" />
+    <link rel="stylesheet" href="../../base/preview.css" />
+    <link rel="stylesheet" href="../table/table.css" />
+    <link rel="stylesheet" href="../pre/pre.css" />
+    <link rel="stylesheet" href="../code/code.css" />
+    <link rel="stylesheet" href="layout.css" />
+    <style>
+      .demo-box {
+        background: var(--mdst-color-subtle);
+        padding: var(--mdst-space-sm);
+        font-size: var(--mdst-text-sm);
+      }
+      .demo-container { border: 1px dashed var(--mdst-color-muted); }
+    </style>
+  </head>
+  <body>
+    <div class="section">
+      <div class="section-header">Classes</div>
+      <table class="mdst-table mdst-table--stack mdst-table--fixed">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="class-name">.mdst-container</span></td>
+            <td>
+              <div class="mdst-container demo-container"><div class="demo-box">Centred, max 64rem, padded</div></div>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.mdst-stack</span></td>
+            <td>
+              <div class="mdst-stack" style="--mdst-stack-gap: var(--mdst-space-sm)">
+                <div class="demo-box">One</div>
+                <div class="demo-box">Two</div>
+                <div class="demo-box">Three</div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.mdst-cluster</span></td>
+            <td>
+              <div class="mdst-cluster">
+                <span class="mdst-tag">Tag</span>
+                <span class="mdst-tag">Tag</span>
+                <button class="mdst-button mdst-button--sm">Action</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.mdst-grid</span></td>
+            <td>
+              <div class="mdst-grid" style="--mdst-grid-min: 7rem">
+                <div class="demo-box">Cell</div>
+                <div class="demo-box">Cell</div>
+                <div class="demo-box">Cell</div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.mdst-bar</span></td>
+            <td>
+              <div class="mdst-bar">
+                <strong>Section title</strong>
+                <button class="mdst-button mdst-button--sm">Action</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="class-name">.mdst-hide-sm</span> / <span class="class-name">.mdst-hide-md</span></td>
+            <td>
+              <span class="mdst-hide-sm">Hidden on phones</span>
+              <span class="mdst-hide-md">Hidden from tablet up</span>
+              <span class="mdst-muted" style="font-size: var(--mdst-text-xs)"> (resize to see)</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="code-section">
+      <div class="code-section-header">Usage</div>
+      <pre class="mdst-pre"><code>&lt;div class="mdst-container"&gt;
+  &lt;div class="mdst-bar"&gt;
+    &lt;h1&gt;Title&lt;/h1&gt;
+    &lt;button class="mdst-button"&gt;Action&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="mdst-grid"&gt;
+    &lt;div class="mdst-card"&gt;…&lt;/div&gt;
+    &lt;div class="mdst-card"&gt;…&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+  </body>
+</html>

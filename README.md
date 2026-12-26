@@ -7,7 +7,7 @@ classless-first CSS library, reworked around eight rules — dark by default,
 one colour scheme, almost no lines, fewer components, small, reusable,
 responsive, and boring in the good way.
 
-- **25 components**, 49.9 kB minified, **8.1 kB gzipped**
+- **26 components**, 50.7 kB minified, **8.3 kB gzipped**
 - **One colour scheme**, dark, neutral, near-greyscale. No light mode, no
   `light-dark()`, no media-query branching.
 - **Structure from value, not from lines.** Page → surface → subtle is the
@@ -68,7 +68,7 @@ Changing the whole look is one override:
 
 ## Components
 
-Layout: `card`, `details`, `tabs`, `popover`, `tooltip`, `dialog`, `drawer`
+Layout: `layout` (container, stack, cluster, grid, bar), `card`, `details`, `tabs`, `popover`, `tooltip`, `dialog`, `drawer`
 
 Forms: `form`, `input`, `dropdown`, `checkbox`, `radio`, `range`, `file-input`, `button`
 

@@ -258,8 +258,8 @@ dd, figure, figcaption, hgroup, address, caption, tfoot, optgroup, output,
 media (img, video, audio, iframe, embed, object, canvas, svg), and the current
 link in a nav (\`nav a[aria-current]\`).
 
-Class-only components: banner, card, drawer, popover, radio cards, spinner,
-tabs, tag, tone, tooltip, utilities.
+Class-only components: banner, card, drawer, layout, popover, radio cards,
+spinner, tabs, tag, tone, tooltip, utilities.
 
 Not shipped, on purpose: avatar, badge, breadcrumbs, meter, otp-input,
 password-input, skeleton, stepper, toast, toolbar, color-picker, date-input.

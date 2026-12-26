@@ -82,8 +82,8 @@ dd, figure, figcaption, hgroup, address, caption, tfoot, optgroup, output,
 media (img, video, audio, iframe, embed, object, canvas, svg), and the current
 link in a nav (`nav a[aria-current]`).
 
-Class-only components: banner, card, drawer, popover, radio cards, spinner,
-tabs, tag, tone, tooltip, utilities.
+Class-only components: banner, card, drawer, layout, popover, radio cards,
+spinner, tabs, tag, tone, tooltip, utilities.
 
 Not shipped, on purpose: avatar, badge, breadcrumbs, meter, otp-input,
 password-input, skeleton, stepper, toast, toolbar, color-picker, date-input.
@@ -745,6 +745,34 @@ Classes:
 
 ---
 
+### Layout `.mdst-container`
+
+Layout primitives: a centred container, vertical stack, wrapping cluster, auto-filling grid, and a bar for title and actions, plus two responsive hide utilities.
+
+Classes:
+- `.mdst-bar`
+- `.mdst-cluster`
+- `.mdst-container`
+- `.mdst-grid`
+- `.mdst-hide-md`
+- `.mdst-hide-sm`
+- `.mdst-stack`
+
+```html
+<div class="mdst-container">
+  <div class="mdst-bar">
+    <h1>Title</h1>
+    <button class="mdst-button">Action</button>
+  </div>
+  <div class="mdst-grid">
+    <div class="mdst-card">…</div>
+    <div class="mdst-card">…</div>
+  </div>
+</div>
+```
+
+---
+
 ### Popover `.mdst-popover`
 
 Panels for menus, pickers, and other content that opens over the page, using the native Popover API. Any element with the `[popover]` attribute inside `.mdst-ui` is styled with no class; elsewhere, use `.mdst-popover`. Open them with `popovertarget` or `command`, no JavaScript needed.
@@ -1293,6 +1321,7 @@ Dropdown:       .mdst-dropdown  | --borderless  --inline  --lg  --sm
 File:           .mdst-input  | --borderless  --solid
 Form:           .mdst-fieldset  .mdst-form  .mdst-legend
 Text:           .mdst-input  | --borderless
+Layout:         .mdst-bar  .mdst-cluster  .mdst-container  .mdst-grid  .mdst-hide-md  .mdst-hide-sm  .mdst-stack
 Popover:        .mdst-popover  | --anchored  --lg  --sm
 Pre:            .mdst-pre  | --borderless  --scroll  --sm
 Progress:       .mdst-progress  | --lg  --sm

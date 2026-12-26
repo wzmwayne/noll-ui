@@ -12,6 +12,10 @@
   "sideEffects": [
     "*.css"
   ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
+  },
   "exports": {
     ".": "./index.css",
     "./index.css": "./index.css",

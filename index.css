@@ -13,6 +13,7 @@
    element through a class, so nothing here depends on a particular tag. */
 
 /* Layout and containers */
+@import "./components/layout/layout.css";
 @import "./components/card/card.css";
 @import "./components/details/details.css";
 @import "./components/tabs/tabs.css";

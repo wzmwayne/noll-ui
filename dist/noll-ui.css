@@ -221,6 +221,72 @@
 
 /* Layout and containers */
 @layer mdst-ui.components {
+  /* Layout
+     Five primitives that cover most page layouts without a framework: a
+     centred container, a vertical stack, a wrapping row, an auto-filling
+     grid, and a bar that puts a title opposite its actions. Each is one
+     class on any element, and each spacing is a custom property you can
+     set inline: --mdst-container-width, --mdst-stack-gap, --mdst-cluster-gap,
+     --mdst-grid-min, --mdst-grid-gap, --mdst-bar-gap. */
+
+  .mdst-container {
+    width: 100%;
+    max-width: var(--mdst-container-width, 64rem);
+    margin-inline: auto;
+    padding-inline: var(--mdst-container-pad, var(--mdst-space-4));
+    box-sizing: border-box;
+  }
+
+  .mdst-stack {
+    display: grid;
+    gap: var(--mdst-stack-gap, var(--mdst-space-md));
+    align-content: start;
+  }
+
+  /* Grid and flex children default to their content's width; this lets
+     them shrink instead of overflowing a narrow column. */
+  .mdst-stack > *,
+  .mdst-grid > * {
+    min-width: 0;
+  }
+
+  .mdst-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--mdst-cluster-gap, var(--mdst-space-sm));
+  }
+
+  .mdst-grid {
+    display: grid;
+    gap: var(--mdst-grid-gap, var(--mdst-space-md));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--mdst-grid-min, 16rem)), 1fr));
+  }
+
+  .mdst-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mdst-bar-gap, var(--mdst-space-sm));
+  }
+
+  /* Show or hide by viewport width. Mobile-first: --hide-md hides from
+     tablet up, --hide-sm hides on phones only. */
+  @media (min-width: 48rem) {
+    .mdst-hide-md {
+      display: none !important;
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .mdst-hide-sm {
+      display: none !important;
+    }
+  }
+}
+
+@layer mdst-ui.components {
   /* Card */
 
   .mdst-card {

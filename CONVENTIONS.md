@@ -175,6 +175,7 @@ Every `<input>` type shares one class, `.mdst-input`, and each component styles 
 
 Components that don't map to a single native element (they use generic tags like `<div>` or `<span>`, or are composite wrappers):
 
+- Layout (`.mdst-container`, `.mdst-stack`, `.mdst-cluster`, `.mdst-grid`, `.mdst-bar`)
 - Card (`.mdst-card`)
 - Tag (`.mdst-tag`)
 - Tooltip (`.mdst-tooltip`)

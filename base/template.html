@@ -47,6 +47,7 @@
     </style>
     <link rel="stylesheet" href="/dist/noll-ui.min.css" />
     <script src="/base/theme-persist.js"></script>
+    <script src="/base/i18n.js" defer></script>
     <link rel="stylesheet" href="/base/preview.css" />
     <!-- HEAD_EXTRA -->
     <!-- Pages' own styles come before this one, so its layout wins (page swapping keeps that order) -->
@@ -533,6 +534,21 @@
         gap: var(--mdst-space-sm);
       }
 
+      /* Language switch: a text button beside the social links */
+      .lang-toggle {
+        background: none;
+        border: 0;
+        padding: 0;
+        font: inherit;
+        font-size: var(--mdst-text-sm);
+        color: var(--mdst-color-muted);
+        cursor: pointer;
+      }
+
+      .lang-toggle:hover {
+        color: var(--mdst-color-fg);
+      }
+
       .version {
         font-size: var(--mdst-text-xs);
         color: var(--mdst-color-muted);
@@ -685,6 +701,7 @@
             </div>
             <div class="github-link">
               <div class="social-links">
+                <button type="button" class="lang-toggle" id="lang-toggle" aria-label="切换到中文">中文</button>
                 <a href="https://github.com/wzmwayne/noll-ui">
                   <svg
                     aria-hidden="true"
@@ -701,7 +718,7 @@
                   </svg>
                   <span class="mdst-sr-only">GitHub</span>
                 </a>
-                <a href="https://www.npmjs.com/package/mdst-ui">
+                <a href="https://www.npmjs.com/package/noll-ui">
                   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path
                       fill="currentColor"
