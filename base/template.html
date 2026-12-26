@@ -4,17 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4BRTBF0WLB"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "G-4BRTBF0WLB");
-    </script>
-
     <title><!-- TITLE --></title>
     <meta name="description" content="<!-- DESCRIPTION -->" />
     <link rel="canonical" href="<!-- CANONICAL -->" />
@@ -363,8 +352,11 @@
         background: none;
       }
 
+      /* No rail line: the sidebar is the same page tone and the content
+         column starts a step in from it. */
       .sidebar {
-        border-right: var(--mdst-space-px) solid var(--mdst-color-border);
+        border-right: none;
+        background: var(--mdst-color-bg);
       }
 
       .sidebar-title {
@@ -415,7 +407,6 @@
 
       .sidebar-separator {
         border: none;
-        border-top: var(--mdst-border-width) solid var(--mdst-color-border);
         margin: var(--mdst-space-sm) 0;
       }
 
@@ -433,7 +424,6 @@
         align-items: center;
         gap: var(--mdst-space-md);
         padding: var(--mdst-space-md);
-        border-bottom: var(--mdst-space-px) solid var(--mdst-color-border);
         font-size: var(--mdst-text-lg);
         font-weight: 600;
         background: var(--mdst-color-subtle);
@@ -453,7 +443,6 @@
         justify-content: space-between;
         gap: var(--mdst-space-xs);
         padding: var(--mdst-space-sm);
-        border-top: var(--mdst-space-px) solid var(--mdst-color-border);
         font-size: var(--mdst-text-xs);
         font-weight: 400;
         color: var(--mdst-color-muted);
@@ -471,8 +460,7 @@
         color: var(--mdst-color-muted);
         background: var(--mdst-color-bg);
         padding: 0.125em 0.5em;
-        border-radius: 2px;
-        border: var(--mdst-border-width) solid var(--mdst-color-border);
+        border: none;
       }
 
       .main-content {

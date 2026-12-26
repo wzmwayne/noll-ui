@@ -292,41 +292,31 @@ Classes:
 <!-- In the flow of the page -->
 <section class="mdst-banner mdst-info" aria-label="Announcement">
   <div class="mdst-banner__content">Scheduled maintenance on Sunday.</div>
-  <button class="mdst-banner__close" aria-label="Dismiss">✕</button>
+  <button type="button" class="mdst-banner__close" aria-label="Dismiss">✕</button>
 </section>
 
-<!-- Sticky to the top of a scrolling section -->
-<section style="overflow-y: auto">
-  <div class="mdst-banner mdst-banner--top mdst-banner--border-bottom">...</div>
-  ...
-</section>
+<!-- Tones wash the whole block: info, success, warning, danger -->
+<section class="mdst-banner mdst-danger" role="alert">…</section>
 
-<!-- Fixed to the bottom of the viewport (cookie consent) -->
-<section class="mdst-banner mdst-banner--fixed mdst-banner--bottom"
-     data-state="visible" aria-label="Cookie consent">
-  <div class="mdst-banner__content">We use analytics cookies.</div>
+<!-- With actions -->
+<section class="mdst-banner" aria-label="Notice">
+  <div class="mdst-banner__content">A new version is available.</div>
   <div class="mdst-banner__actions">
-    <button class="mdst-button mdst-button--sm">Reject</button>
-    <button class="mdst-button mdst-button--sm mdst-button--solid">Accept</button>
+    <button type="button" class="mdst-button mdst-button--sm">Later</button>
+    <button type="button" class="mdst-button mdst-button--sm mdst-button--solid">Reload</button>
   </div>
 </section>
 
-<!-- Compact card fixed to the bottom-right corner -->
+<!-- Fixed to the bottom of the viewport -->
+<section class="mdst-banner mdst-banner--fixed mdst-banner--bottom"
+         data-state="visible" aria-label="Notice">…</section>
+
+<!-- Fixed to the bottom-right corner, compact -->
 <section class="mdst-banner mdst-banner--sm mdst-banner--fixed mdst-banner--bottom mdst-banner--end"
-     data-state="visible" aria-label="Cookie consent">...</section>
+         data-state="visible" aria-label="Notice">…</section>
 
-<!-- Edge-to-edge fixed banner -->
-<div class="mdst-banner mdst-banner--fixed mdst-banner--top" style="--mdst-banner-offset: 0">...</div>
-
-<!-- Example JS -->
-<script>
-  function showBanner(el) {
-    el.setAttribute("data-state", "visible");
-  }
-  function hideBanner(el) {
-    el.setAttribute("data-state", "hidden");
-  }
-</script>
+<!-- Show and hide: data-state, or data-dismiss with dist/noll.js -->
+<button type="button" class="mdst-banner__close" data-dismiss aria-label="Dismiss">✕</button>
 ```
 
 ---
